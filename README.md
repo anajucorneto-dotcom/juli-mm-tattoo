@@ -1,0 +1,120 @@
+# Juli MM Tattoo — landing page
+
+Site de uma página do estúdio **Juli MM Tattoo** (Presidente Prudente – SP).
+Feito em HTML, CSS e JavaScript puros: não tem framework nem etapa de build. Dá pra publicar direto no GitHub Pages.
+
+```
+/index.html        → estrutura da página, SEO e tags de compartilhamento
+/css/style.css     → visual (cores, fontes, layout, animações)
+/js/config.js      → ⭐ TODO o conteúdo editável (o arquivo que você vai mexer)
+/js/main.js        → lógica (monta as seções a partir do config, animações)
+/img/              → fotos da Juli e do estúdio
+/img/portfolio/    → fotos das tattoos
+/img/flashes/      → desenhos dos flashes
+/referencias/      → imagens de referência visual (não aparecem no site)
+/favicon.svg       → ícone da aba
+```
+
+---
+
+## 1. Como trocar as fotos
+
+Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, aparece um **placeholder listrado** com o nome do arquivo esperado e a proporção. Para trocar, salve a foto **com o nome exato** na pasta certa. Não precisa mexer em código.
+
+| Onde aparece | Arquivo | Proporção |
+|---|---|---|
+| Topo (hero): Juli recortada, PNG **sem fundo** | `img/juli-hero.png` | 4:5 |
+| Sobre: retrato da Juli | `img/juli-sobre.jpg` | 3:4 |
+| Sobre: foto secundária (presa com alfinete) | `img/juli-desenhando.jpg` | 1:1 |
+| Processo: rabisco → esboço → desenho final | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
+| Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 16:10 |
+| Portfólio: 12 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-12.jpg` | 4:5 |
+| Flashes: 6 desenhos | `img/flashes/flash-01.jpg` … `flash-06.jpg` | 1:1 |
+| Logo (opcional) | `img/logo.svg` | — |
+| Compartilhamento (preview no WhatsApp/Instagram) | `img/og-image.jpg` | 1200×630 px |
+
+Dicas:
+- **Proporção** é o formato da foto (4:5 = retrato de Instagram). Se a foto tiver outro formato, o site corta as bordas para caber.
+- **Peso:** exporte com no máximo ~1600 px no lado maior e comprima (ex.: [squoosh.app](https://squoosh.app)). Fotos leves deixam o site rápido no celular.
+- **Nomes:** tudo minúsculo, sem acento e sem espaço, exatamente como na tabela.
+- **Logo:** se existir `img/logo.svg`, ele substitui o texto "Juli MM Tattoo" no topo e no rodapé. Se não existir, fica o texto.
+
+## 2. Como editar o `config.js`
+
+Abra `js/config.js` num editor de texto (no próprio GitHub: clique no arquivo → ícone de lápis ✏️). Tudo está comentado em português. Lá você muda:
+
+- WhatsApp, Instagram, endereço, horários, links do Google Maps e das avaliações
+- as **mensagens automáticas** de cada botão do WhatsApp (cada botão tem a sua, pra você saber de onde a pessoa veio)
+- estilos, portfólio, flashes, texto do "Sobre", processo, biossegurança, valores, depoimentos, cuidados e FAQ
+- as opções do formulário de pré-orçamento
+
+Regras para não quebrar nada:
+1. Texto sempre entre aspas simples: `'assim'`. Se o texto tiver apóstrofo, use aspas duplas: `"pingo d'água"`.
+2. Cada item de uma lista termina com **vírgula**.
+3. Procure por `[PREENCHER]` e `[CONFIRMAR]` para achar o que ainda falta.
+4. Depois de salvar, abra o site e confira. Se a página aparecer vazia, provavelmente faltou uma vírgula ou uma aspa. Desfaça a última mudança e tente de novo.
+
+### Mapa do Google
+1. Abra o estúdio no Google Maps → **Compartilhar** → **Incorporar um mapa**.
+2. Copie só o endereço que está dentro de `src="..."`.
+3. Cole em `mapsEmbedUrl` no `config.js`.
+4. Para o botão "Como chegar", use **Compartilhar → Copiar link** e cole em `mapsLink`.
+
+## 3. Como adicionar uma tattoo no portfólio
+
+1. Salve a foto em `img/portfolio/`, por exemplo `tattoo-13.jpg`.
+2. No `config.js`, dentro de `portfolio: [ ... ]`, copie uma linha e ajuste:
+
+```js
+{ arquivo: 'img/portfolio/tattoo-13.jpg', titulo: 'Rosa no tornozelo', estilo: 'floral', alt: 'Tatuagem de rosa em traço fino no tornozelo' },
+```
+
+- `estilo` precisa ser o `id` de um dos estilos (`fineline`, `floral`, `blackwork`, `dark`, `geek`, `flash`). É assim que o filtro funciona.
+- `alt` é a descrição da foto para pessoas com deficiência visual e para o Google. Descreva o que aparece.
+- A numeração (`013 —`) é automática, pela ordem da lista.
+
+## 4. Como adicionar (ou tirar) um flash
+
+1. Salve o desenho em `img/flashes/`, por exemplo `flash-07.jpg`.
+2. No `config.js`, dentro de `flashes: [ ... ]`, adicione:
+
+```js
+{ arquivo: 'img/flashes/flash-07.jpg', nome: 'Serpente e lua', valor: '', alt: 'Desenho de serpente enrolada numa lua' },
+```
+
+- `valor` é opcional. Vazio (`''`) mostra **"disponível"** na etiqueta; preenchido (`'R$ 350'`) mostra o valor.
+- O botão "Quero esse flash" já abre o WhatsApp com o nome do flash na mensagem.
+- Quando um flash for tatuado, apague a linha dele.
+
+## 5. Como trocar as fontes (Canva)
+
+As fontes atuais são provisórias (Google Fonts). No topo do `css/style.css` tem um bloco **🔤 FONTES — TROCAR AQUI** com o passo a passo. Resumindo: coloque os arquivos `.woff2` numa pasta `/fonts`, ative os `@font-face` e troque os nomes em `--font-display`, `--font-impact` e `--font-body`.
+
+## 6. Como ver o site no computador
+
+Dá pra abrir o `index.html` direto, com dois cliques. Para testar como no servidor, rode na pasta do projeto:
+
+```bash
+python3 -m http.server 8000
+```
+
+E acesse `http://localhost:8000`.
+
+## 7. Como publicar no GitHub Pages
+
+1. No GitHub, abra o repositório **juli-mm-tattoo** → **Settings** (Configurações).
+2. No menu da esquerda, clique em **Pages**.
+3. Em **Build and deployment → Source**, escolha **Deploy from a branch**.
+4. Em **Branch**, escolha **main** e a pasta **/ (root)** → **Save**.
+5. Espere 1 ou 2 minutos e recarregue a página de configurações. Vai aparecer o endereço do site, algo como `https://SEU-USUARIO.github.io/juli-mm-tattoo/`.
+
+A cada alteração enviada para a branch `main` (inclusive editando pelo site do GitHub), o site se atualiza sozinho em cerca de um minuto.
+
+**Domínio próprio** (ex.: `julimmtattoo.com.br`): em **Settings → Pages → Custom domain**. Depois, troque o endereço em `siteUrl` no `config.js` e nas tags `canonical`, `og:url`, `og:image` e `twitter:image` do `index.html`.
+
+## 8. Acessibilidade e desempenho (já incluídos)
+
+- Respeita a opção **"reduzir movimento"** do celular/computador: com ela ativa, as animações ficam desligadas.
+- Navegação por teclado no menu, filtros, lightbox (← → Esc) e FAQ; link "pular para o conteúdo"; foco visível.
+- Imagens abaixo da dobra carregam só quando a pessoa chega nelas (`loading="lazy"`).
+- Dados estruturados de **TattooParlor** (SEO local) gerados a partir do `config.js`.
