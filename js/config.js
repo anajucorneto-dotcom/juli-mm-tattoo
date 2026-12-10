@@ -72,10 +72,7 @@ window.SITE_CONFIG = {
     // Mapa incorporado: Google Maps > Compartilhar > Incorporar um mapa >
     // copie SÓ o endereço que fica dentro de src="..." e cole aqui.
     // Enquanto estiver vazio, aparece um placeholder estilizado.
-    mapsEmbedUrl: '',
-
-    // Link para as avaliações do estúdio no Google.
-    googleAvaliacoes: '[PREENCHER — link das avaliações no Google]'
+    mapsEmbedUrl: ''
   },
 
   /* -----------------------------------------------------------------------
@@ -287,10 +284,5 @@ window.SITE_CONFIG = {
     locais: ['Braço', 'Antebraço', 'Perna', 'Costas', 'Costela', 'Mão', 'Pescoço', 'Outro'],
     tamanhos: ['P (até 7 cm)', 'M (até 15 cm)', 'G (acima de 15 cm)', 'Não sei'],
     estiloAjuda: 'Não sei, quero ajuda'
-  },
-
-  /* -----------------------------------------------------------------------
-     PALAVRAS DOS ADESIVOS DO TOPO (hero)
-     ----------------------------------------------------------------------- */
-  adesivosHero: ['autoral', 'fineline', 'feito junto', 'Presidente Prudente']
+  }
 };

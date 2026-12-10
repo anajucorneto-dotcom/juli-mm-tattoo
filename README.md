@@ -43,7 +43,7 @@ Dicas:
 
 Abra `js/config.js` num editor de texto (no próprio GitHub: clique no arquivo → ícone de lápis ✏️). Tudo está comentado em português. Lá você muda:
 
-- WhatsApp, Instagram, endereço, horários, links do Google Maps e das avaliações
+- WhatsApp, Instagram, endereço, horários, e links do Google Maps
 - as **mensagens automáticas** de cada botão do WhatsApp (cada botão tem a sua, pra você saber de onde a pessoa veio)
 - estilos, portfólio, flashes, texto do "Sobre", processo, biossegurança, valores, depoimentos, cuidados e FAQ
 - as opções do formulário de pré-orçamento

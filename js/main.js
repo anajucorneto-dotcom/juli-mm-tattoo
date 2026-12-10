@@ -7,7 +7,7 @@
    Índice
    01. Utilidades
    02. Links de WhatsApp e Instagram
-   03. Hero (título letra por letra e adesivos)
+   03. Hero (título letra por letra)
    04. Marquee de estilos
    05. Sobre, processo, biossegurança, valores, cuidados
    06. Estilos (lista + miniatura que segue o cursor)
@@ -105,14 +105,6 @@
           return `<span class="char" style="--ci:${ci++}">${esc(ch)}</span>`;
         }).join('');
       });
-    }
-
-    // Adesivos
-    const box = $('#hero-stickers');
-    if (box) {
-      box.innerHTML = (C.adesivosHero || [])
-        .map((w, i) => `<span class="sticker" style="--i:${i}"><span>${esc(w)}</span></span>`)
-        .join('');
     }
   }
 
@@ -486,14 +478,6 @@
           <span>${esc(d.nome)}${filled(d.tattoo) ? `<small>${esc(d.tattoo)}</small>` : ''}</span>
         </p>
       </li>`).join('');
-
-    // link das avaliações (se ainda não tiver, abre a busca do Google)
-    const g = $('#google-reviews');
-    if (g) {
-      g.href = filled(C.contato.googleAvaliacoes)
-        ? C.contato.googleAvaliacoes
-        : `https://www.google.com/search?q=${encodeURIComponent(C.marca.nome + ' ' + C.marca.cidade)}`;
-    }
 
     // arrastar com o mouse (no celular o toque já rola nativamente)
     let down = false, startX = 0, startScroll = 0, moved = false;
