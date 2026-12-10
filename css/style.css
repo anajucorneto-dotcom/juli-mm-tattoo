@@ -606,7 +606,6 @@ section { position: relative; }
   opacity: .6;
 }
 .eyebrow--center { justify-content: center; }
-.sec-head__count { font-family: var(--font-impact); font-size: 15px; font-weight: 400; letter-spacing: .08em; opacity: .75; }
 
 .title-xl {
   font-family: var(--font-impact);
