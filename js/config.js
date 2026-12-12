@@ -158,7 +158,7 @@ window.SITE_CONFIG = {
     paragrafos: [
       'Sempre amei arte, desde pequena adorava desenhar. Acho que a criatividade transforma o nosso mundo pra melhor. E ter arte no nosso corpo é uma forma de expressão muito legal. Às vezes é uma lembrança, um pet que amamos ou uma estética que gostamos. As opções são infinitas.',
       'Por isso, a gente começa com uma ideia que o cliente traz e vai transformando isso no resultado final com muito carinho. Assim, você tem algo único pra sempre marcado na pele.',
-      'Aqui o cuidado e respeito vem desde o primeiro contato. Cada um vem com a sua própria história e suas dúvidas. Acolhemos tudo isso direcionando pra algo que funcione na pele!'
+      'Aqui o cuidado e respeito vêm desde o primeiro contato. Cada um vem com a sua própria história e suas dúvidas. Acolhemos tudo isso direcionando pra algo que funcione na pele!'
     ],
     assinatura: 'Juli'
   },
