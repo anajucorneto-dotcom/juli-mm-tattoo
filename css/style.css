@@ -1464,7 +1464,7 @@ section { position: relative; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px 14px;
 }
-/* 8 tattoos: 2 colunas no celular/tablet e 4 no computador (fileiras sempre completas) */
+/* 12 tattoos: 2 colunas no celular/tablet e 4 no computador (fileiras sempre completas) */
 @media (min-width: 768px)  { .portfolio__grid { gap: 30px 20px; } }
 @media (min-width: 1024px) { .portfolio__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -1489,9 +1489,14 @@ section { position: relative; }
   gap: 10px;
   margin-top: 12px;
 }
-.work__title { font-size: clamp(.86rem, 1.2vw, 1rem); font-weight: 700; line-height: 1.3; }
-.work__num { font-family: var(--font-impact); font-weight: 400; letter-spacing: .04em; color: var(--vinho); }
-.work__style { display: block; font-size: 12px; font-weight: 500; opacity: .7; letter-spacing: .04em; margin-top: 2px; }
+.work__style {
+  font-family: var(--font-impact);
+  font-size: clamp(.95rem, 1.4vw, 1.15rem);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.work .media { background: #0b0a0c; }
 .work .circle-arrow { width: 34px; height: 34px; }
 .work:hover .circle-arrow { background: var(--vinho); color: var(--papel); border-color: var(--vinho); transform: rotate(-45deg); }
 .portfolio__more { margin-top: clamp(40px, 6vw, 64px); text-align: center; }
@@ -1519,7 +1524,7 @@ section { position: relative; }
 .lightbox__media .media { --media-radius: 18px; }
 .lightbox__media img { object-fit: cover; }
 .lightbox__caption { margin-top: 14px; text-align: center; font-weight: 700; }
-.lightbox__caption .work__num { color: var(--areia); }
+.lightbox__caption .work__style { color: var(--areia); }
 .lightbox__btn {
   display: grid; place-items: center;
   width: 50px; height: 50px;

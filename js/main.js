@@ -287,15 +287,13 @@
       const n = pad(i + 1);
       return `
       <li class="work-item" data-style="${esc(p.estilo)}" data-index="${i}">
-        <button class="work" type="button" aria-label="Ampliar ${n}: ${esc(p.titulo)}">
+        <button class="work" type="button" aria-label="Ampliar tattoo ${n}: ${esc(styleName(p.estilo))}">
           ${media({
             src: p.arquivo, alt: p.alt, ratio: '4 / 5',
             label: `TATTOO ${n} — ${styleName(p.estilo)} — 4:5 — ${p.arquivo}`
           })}
           <span class="work__cap">
-            <span class="work__title"><span class="work__num">${n}</span> — ${esc(p.titulo)}
-              <span class="work__style">${esc(styleName(p.estilo))}</span>
-            </span>
+            <span class="work__style">${esc(styleName(p.estilo))}</span>
             <span class="circle-arrow">${icon('arrow-diag')}</span>
           </span>
         </button>
@@ -370,7 +368,7 @@
       label: `TATTOO ${n} — 4:5 — ${p.arquivo}`
     });
     $('#lightbox-caption').innerHTML =
-      `<span class="work__num">${n}</span> — ${esc(p.titulo)} <span class="work__style">${esc(styleName(p.estilo))}</span>`;
+      `<span class="work__style">${esc(styleName(p.estilo))}</span>`;
   }
 
   function stepLightbox(dir) {

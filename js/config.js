@@ -109,22 +109,26 @@ window.SITE_CONFIG = {
   /* -----------------------------------------------------------------------
      PORTFÓLIO
      Para adicionar uma tattoo: coloque a foto em img/portfolio/ e copie uma
-     linha abaixo, trocando arquivo, título, estilo (o id de um estilo acima)
-     e o alt (descrição da foto para leitores de tela e para o Google).
-     Os títulos abaixo são EXEMPLOS: troque pelos reais quando subir as fotos.
-     São 8 exemplos (2 fileiras de 4 no computador). Para manter o visual
-     equilibrado, use 8 (ou múltiplos de 4). Deixe pelo menos uma tattoo de
-     cada estilo, senão o filtro daquele estilo some.
+     linha abaixo, trocando arquivo, estilo (o id de um estilo acima) e o alt
+     (descrição da foto para leitores de tela e para o Google).
+     No site aparece só o estilo embaixo de cada foto.
+     São 12 tattoos (3 fileiras de 4 no computador). Para manter o visual
+     equilibrado, use múltiplos de 4. Deixe pelo menos uma tattoo de cada
+     estilo, senão o filtro daquele estilo some.
      ----------------------------------------------------------------------- */
   portfolio: [
-    { arquivo: 'img/portfolio/tattoo-01.jpg', titulo: 'Floral no antebraço',        estilo: 'floral',    alt: 'Tatuagem floral em traço fino no antebraço' },
-    { arquivo: 'img/portfolio/tattoo-02.jpg', titulo: 'Lua e estrelas na nuca',     estilo: 'fineline',  alt: 'Tatuagem fineline de lua crescente com estrelas na nuca' },
-    { arquivo: 'img/portfolio/tattoo-03.jpg', titulo: 'Caveira com rosas',          estilo: 'dark',      alt: 'Tatuagem de caveira cercada de rosas' },
-    { arquivo: 'img/portfolio/tattoo-04.jpg', titulo: 'Personagem de anime',        estilo: 'geek',      alt: 'Tatuagem de personagem de anime no braço' },
-    { arquivo: 'img/portfolio/tattoo-05.jpg', titulo: 'Faixa blackwork',            estilo: 'blackwork', alt: 'Tatuagem blackwork em faixa ao redor do braço' },
-    { arquivo: 'img/portfolio/tattoo-06.jpg', titulo: 'Gatinho na costela',         estilo: 'fineline',  alt: 'Tatuagem fineline de gato na costela' },
-    { arquivo: 'img/portfolio/tattoo-07.jpg', titulo: 'Morcego e lua',              estilo: 'dark',      alt: 'Tatuagem de morcego com lua cheia' },
-    { arquivo: 'img/portfolio/tattoo-08.jpg', titulo: 'Flash de cogumelos',         estilo: 'flash',     alt: 'Tatuagem flash de cogumelos com estrelas' }
+    { arquivo: 'img/portfolio/tattoo-01.jpg', estilo: 'fineline',  alt: 'Duas tatuagens de lagosta em traço fino nos tornozelos de um casal, uma delas com um coraçãozinho' },
+    { arquivo: 'img/portfolio/tattoo-02.jpg', estilo: 'blackwork', alt: 'Tatuagem blackwork de coração sagrado com cruz e raios no punho e na mão' },
+    { arquivo: 'img/portfolio/tattoo-03.jpg', estilo: 'dark',      alt: 'Tatuagem de sol com lua e uma adaga envolvida por uma serpente no braço' },
+    { arquivo: 'img/portfolio/tattoo-04.jpg', estilo: 'dark',      alt: 'Tatuagem neotribal com pontas e sombreado na lombar' },
+    { arquivo: 'img/portfolio/tattoo-05.jpg', estilo: 'blackwork', alt: 'Tatuagem blackwork neotribal descendo pelo antebraço até a mão' },
+    { arquivo: 'img/portfolio/tattoo-06.jpg', estilo: 'floral',    alt: 'Tatuagem de casinha com duas rosas vermelhas no antebraço' },
+    { arquivo: 'img/portfolio/tattoo-07.jpg', estilo: 'geek',      alt: 'Tatuagem de personagem de anime em moldura com amarrações vermelhas no antebraço' },
+    { arquivo: 'img/portfolio/tattoo-08.jpg', estilo: 'fineline',  alt: 'Tatuagem colorida com a frase "tudo que importa é o agora e nada mais" e uma flor' },
+    { arquivo: 'img/portfolio/tattoo-09.jpg', estilo: 'geek',      alt: 'Tatuagem de dado de RPG de 20 lados na perna' },
+    { arquivo: 'img/portfolio/tattoo-10.jpg', estilo: 'floral',    alt: 'Tatuagem de flor delicada com botões no peito' },
+    { arquivo: 'img/portfolio/tattoo-11.jpg', estilo: 'flash',     alt: 'Tatuagem de sapinho segurando um cogumelo na perna' },
+    { arquivo: 'img/portfolio/tattoo-12.jpg', estilo: 'blackwork', alt: 'Tatuagem de duas carpas formando um yin-yang no antebraço' }
   ],
 
   /* -----------------------------------------------------------------------
