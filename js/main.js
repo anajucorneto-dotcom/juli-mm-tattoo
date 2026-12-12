@@ -750,11 +750,20 @@
      ======================================================================= */
   function initReveal() {
     // índice para o stagger
+    // listas longas (ex.: todos os flashes) entram card a card; as curtas, inteiras
+    const longLists = [];
     $$('[data-stagger]').forEach((list) => {
-      Array.from(list.children).forEach((child, i) => child.style.setProperty('--i', Math.min(i, 8)));
+      const kids = Array.from(list.children);
+      const long = kids.length > 12;
+      if (long) longLists.push(list);
+      kids.forEach((child, i) => child.style.setProperty('--i', long ? i % 3 : Math.min(i, 8)));
     });
 
-    const targets = $$('.reveal, [data-stagger], .final');
+    const targets = [
+      ...$$('.reveal, .final'),
+      ...$$('[data-stagger]').filter((l) => !longLists.includes(l)),
+      ...longLists.flatMap((l) => Array.from(l.children))
+    ];
     if (reduceMotion.matches || !('IntersectionObserver' in window)) {
       targets.forEach((t) => t.classList.add('is-visible'));
       return;

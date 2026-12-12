@@ -1572,7 +1572,9 @@ section { position: relative; }
   background: var(--papel-claro);
   box-shadow: 0 24px 40px -26px rgba(20,19,22,.75);
 }
-.flash-card .media { --media-radius: 16px; background: var(--papel); }
+.flash-card .media { --media-radius: 16px; background: var(--papel-claro); }
+/* desenhos têm fundo branco: o multiply deixa o branco com a cor do papel */
+.flash-card .media img { mix-blend-mode: multiply; }
 .flash-card__name {
   margin: 14px 4px 12px;
   font-family: var(--font-display);
@@ -2214,7 +2216,8 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 .js .reveal.is-visible,
-.js [data-stagger].is-visible > * {
+.js [data-stagger].is-visible > *,
+.js [data-stagger] > .is-visible {
   opacity: 1;
   transform: none;
 }

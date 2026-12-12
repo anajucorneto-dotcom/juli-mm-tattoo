@@ -34,7 +34,7 @@ Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, 
 | Processo: a ideia → a arte → a tattoo | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
 | Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 16:10 |
 | Portfólio: 12 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-12.jpg` | 4:5 |
-| Flashes: 6 desenhos | `img/flashes/flash-01.jpg` … `flash-06.jpg` | 1:1 |
+| Flashes: 130 desenhos (os 6 primeiros aparecem na página inicial) | `img/flashes/flash-001.webp` … `flash-130.webp` | 1:1 (quadrado, fundo branco) |
 | Logo (opcional) | `img/logo.svg` | — |
 | Compartilhamento (preview no WhatsApp/Instagram) | `img/og-image.jpg` | 1200×630 px |
 
@@ -104,11 +104,11 @@ Se o estúdio tiver perfil no Google Meu Negócio, configure lá como **"área d
 
 ## 4. Como adicionar (ou tirar) um flash
 
-1. Salve o desenho em `img/flashes/`, por exemplo `flash-07.jpg`.
+1. Salve o desenho em `img/flashes/`, por exemplo `flash-131.webp`.
 2. No `config.js`, dentro de `flashes: [ ... ]`, adicione:
 
 ```js
-{ arquivo: 'img/flashes/flash-07.jpg', nome: 'Serpente e lua', valor: '', alt: 'Desenho de serpente enrolada numa lua' },
+{ arquivo: 'img/flashes/flash-131.webp', nome: 'Serpente e lua', valor: '', alt: 'Desenho de serpente enrolada numa lua' },
 ```
 
 - `valor` é opcional. Vazio (`''`) mostra **"disponível"** na etiqueta; preenchido (`'R$ 350'`) mostra o valor.
