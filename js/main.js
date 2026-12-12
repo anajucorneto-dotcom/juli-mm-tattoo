@@ -630,7 +630,8 @@
     const place = (filled(L.bairro) ? L.bairro + ', ' : '') + `${L.cidade} – ${L.estado}`;
     const p = $('#contact-place'); if (p) p.textContent = place;
     const n = $('#contact-note');  if (n) n.textContent = L.texto;
-    const cardCity = $('#loc-card-city'); if (cardCity) cardCity.textContent = `em ${place}`;
+    const cardCity = $('#loc-card-city');
+    if (cardCity) cardCity.textContent = `em ${filled(L.bairro) ? L.bairro + ', ' : ''}${L.cidade}`;
 
     const hours = $('#contact-hours');
     if (hours) {

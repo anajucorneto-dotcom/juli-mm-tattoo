@@ -60,7 +60,7 @@ Os elementos gráficos do site saem das fotos de identidade visual. Elas já for
 | Etiquetas vinho | `img/elementos/etiquetas-vinho.webp` | preço/"disponível" dos flashes |
 | Laço xadrez | `img/elementos/laco.webp` | cartão dos Flashes |
 | Bloco kraft com prendedor | `img/elementos/bloco-kraft.webp` | título do FAQ |
-| Papel preto rasgado | `img/elementos/papel-preto.webp` | cartão "Estúdio privativo" (Contato) |
+| Papel preto rasgado | `img/elementos/papel-preto.webp` | cartão "Estúdio de tatuagem" (Contato) |
 
 > **Qualidade:** as texturas de papel amassado são ladrilhos sem emenda que se repetem no tamanho natural, sem ampliar. Se conseguir versões maiores das fotos (2000 px ou mais), dá para gerar ladrilhos mais nítidos com o mesmo nome de arquivo.
 >
