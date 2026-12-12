@@ -1543,13 +1543,18 @@ section { position: relative; }
   transition: transform .5s var(--ease-out);
 }
 .value:hover .value__stamp { transform: rotate(0) scale(1.03); }
-.value:nth-child(4n+2) .value__stamp { --stamp-bg: var(--ameixa); }
-.value:nth-child(4n+3) .value__stamp { --stamp-bg: var(--noite); }
-.value:nth-child(4n+4) .value__stamp { --stamp-bg: var(--uva); }
+.value:nth-child(4n+2) .value__stamp { --stamp-bg: var(--ameixa); --tx-pos: -140px -380px; }
+.value:nth-child(4n+3) .value__stamp { --stamp-bg: var(--noite); --tx-pos: -60px -760px; }
+.value:nth-child(4n+4) .value__stamp { --stamp-bg: var(--uva); --tx-pos: -230px -180px; }
 .value__inner {
   height: 100%;
-  background: var(--tx-amassado) center / 600px auto, var(--stamp-bg);
-  background-blend-mode: overlay, normal;
+  /* mesmo tratamento das seções escuras: papel amassado em escala menor
+     (mais dobras visíveis no selo) + grão nítido por cima */
+  background:
+    var(--tx-grao) var(--tx-pos, 0 0) / 710px auto,
+    var(--tx-amassado) var(--tx-pos, 0 0) / 420px auto,
+    var(--stamp-bg);
+  background-blend-mode: soft-light, overlay, normal;
   color: var(--stamp-fg);
 }
 .value__content {
