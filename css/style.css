@@ -956,10 +956,13 @@ section { position: relative; }
 /* Foto da Juli + polígono
    O texto nunca fica em cima da imagem: no celular/tablet a foto vem
    abaixo do título; no desktop título e foto ficam em colunas separadas. */
+/* No celular/tablet a foto fica centralizada; a largura é calculada para o
+   papel vinho (34% mais largo que a foto) caber inteiro na tela. */
 .hero__visual {
   position: relative;
-  width: min(78%, 360px);
-  margin: 28px 6% 0 auto;
+  width: min(calc((100vw - 28px) / 1.34), 360px);
+  margin: 28px auto 0;
+  left: -0.9%; /* o papel sobra mais à direita: compensa para ficar no centro */
 }
 /* Papel vinho atrás da foto. A caixa dele tem a mesma altura da foto
    (as porcentagens de altura batem com as da foto), e se estende para os lados. */
@@ -1013,6 +1016,7 @@ section { position: relative; }
     width: 90%;
     max-width: 500px;
     margin: 0 8% 0 auto;
+    left: 0;
   }
   .hero__bottom {
     grid-column: 1;
@@ -1535,6 +1539,18 @@ section { position: relative; }
 .lightbox__btn:hover { background: var(--papel); color: var(--preto); }
 .lightbox__btn svg { width: 22px; height: 22px; }
 .lightbox__close { position: absolute; top: 14px; right: 14px; }
+/* modo flash: desenho quadrado sobre o papel, com nome e botão do WhatsApp */
+.lightbox--flash .lightbox__figure { width: min(100%, calc(100vh - 290px), 600px); }
+.lightbox--flash .lightbox__media .media { background: var(--papel-claro); }
+.lightbox--flash .lightbox__media img { object-fit: contain; mix-blend-mode: multiply; }
+.lightbox--flash .lightbox__caption { display: grid; justify-items: center; gap: 14px; }
+.lightbox__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.lightbox--flash .btn { --btn-bg: var(--papel); --btn-fg: var(--preto); --btn-fill: var(--areia); --btn-fg-hover: var(--preto); min-width: 220px; }
 @media (max-width: 600px) {
   .lightbox { grid-template-columns: 1fr 1fr; padding-top: 74px; }
   .lightbox__figure { grid-column: 1 / -1; grid-row: 1; }
@@ -1585,6 +1601,30 @@ section { position: relative; }
 .flash-card .btn { margin-top: auto; width: 100%; font-size: 14px; padding-inline: .8em; }
 /* botão "Quero esse flash" em preto (hover em chumbo) */
 .flash-card .btn { --btn-bg: var(--preto); --btn-fill: var(--chumbo); }
+/* o desenho é um botão: toque/clique amplia na tela */
+.flash-card__zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 16px;
+  cursor: zoom-in;
+}
+.flash-card__hint {
+  position: absolute;
+  left: 8px; bottom: 8px;
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--preto);
+  color: var(--papel);
+  transition: transform .3s, background .3s;
+}
+.flash-card__hint svg { width: 16px; height: 16px; }
+.flash-card__zoom:hover .flash-card__hint { transform: scale(1.12); background: var(--vinho); }
+.flash-card .tag { cursor: zoom-in; }
 .flash-card .tag--vinho { top: -44px; right: 10px; --rot: -6deg; }
 .flash-card:nth-child(3n+2) .tag--vinho { --rot: 7deg; }
 .flash-card:nth-child(3n) .tag--vinho { --rot: -2deg; }

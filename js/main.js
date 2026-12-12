@@ -304,8 +304,6 @@
       const item = e.target.closest('.work-item');
       if (item) openLightbox(Number(item.dataset.index), item.querySelector('.work'));
     });
-
-    initLightbox();
   }
 
   function setPortfolioFilter(id) {
@@ -353,14 +351,40 @@
     }
   }
 
-  /* ---------- Lightbox ---------- */
+  /* ---------- Lightbox ----------
+     Usado pelo portfólio (modo 'portfolio') e pelos flashes (modo 'flash'). */
   let lbIndex = 0;
+  let lbMode = 'portfolio';
   let lbReturnFocus = null;
 
   const visibleWorks = () =>
     $$('.work-item').filter((li) => !li.hidden).map((li) => Number(li.dataset.index));
+  const visibleFlashes = () =>
+    $$('.flash-card').map((li) => Number(li.dataset.index));
 
   function renderLightbox() {
+    const lb = $('#lightbox');
+    const isFlash = lbMode === 'flash';
+    lb.classList.toggle('lightbox--flash', isFlash);
+    $('.lightbox__prev', lb).setAttribute('aria-label', isFlash ? 'Flash anterior' : 'Tattoo anterior');
+    $('.lightbox__next', lb).setAttribute('aria-label', isFlash ? 'Próximo flash' : 'Próxima tattoo');
+
+    if (isFlash) {
+      const f = C.flashes[lbIndex];
+      const msg = C.whatsapp.flash.replace('{flash}', f.nome);
+      $('#lightbox-media').innerHTML = media({
+        src: f.arquivo, alt: f.alt, ratio: '1 / 1', lazy: false,
+        label: `FLASH ${pad(lbIndex + 1, 2)} — 1:1 — ${f.arquivo}`
+      });
+      $('#lightbox-caption').innerHTML = `
+        <span class="lightbox__name">${esc(f.nome)}</span>
+        <a class="btn btn--solid btn--sm" href="${waLink(msg)}" target="_blank" rel="noopener"
+           aria-label="Quero o flash ${esc(f.nome)} (abre o WhatsApp)">
+          <span class="btn__label">Quero esse flash</span>
+        </a>`;
+      return;
+    }
+
     const p = C.portfolio[lbIndex];
     const n = pad(lbIndex + 1);
     $('#lightbox-media').innerHTML = media({
@@ -372,15 +396,17 @@
   }
 
   function stepLightbox(dir) {
-    const list = visibleWorks();
+    const list = lbMode === 'flash' ? visibleFlashes() : visibleWorks();
     if (!list.length) return;
     const pos = list.indexOf(lbIndex);
     lbIndex = list[(pos + dir + list.length) % list.length];
     renderLightbox();
   }
 
-  function openLightbox(index, trigger) {
+  function openLightbox(index, trigger, mode = 'portfolio') {
     const lb = $('#lightbox');
+    if (!lb) return;
+    lbMode = mode;
     lbIndex = index;
     lbReturnFocus = trigger || document.activeElement;
     renderLightbox();
@@ -452,12 +478,15 @@
       const tag = filled(f.valor) ? f.valor : 'disponível';
       const msg = C.whatsapp.flash.replace('{flash}', f.nome);
       return `
-      <li class="flash-card">
+      <li class="flash-card" data-index="${i}">
         <div class="tag tag--vinho" aria-hidden="true">
           <img src="img/elementos/etiquetas-vinho.webp" alt="" width="240" height="550" loading="lazy" decoding="async">
           <span class="tag__text">${esc(tag)}</span>
         </div>
-        ${media({ src: f.arquivo, alt: f.alt, ratio: '1 / 1', label: `FLASH ${pad(i + 1, 2)} — 1:1 — ${f.arquivo}` })}
+        <button class="flash-card__zoom" type="button" aria-label="Ampliar o flash ${esc(f.nome)}">
+          ${media({ src: f.arquivo, alt: f.alt, ratio: '1 / 1', label: `FLASH ${pad(i + 1, 2)} — 1:1 — ${f.arquivo}` })}
+          <span class="flash-card__hint" aria-hidden="true">${icon('arrow-up')}</span>
+        </button>
         <h3 class="flash-card__name">${esc(f.nome)}
           <span class="sr-only">— ${filled(f.valor) ? 'valor: ' + esc(f.valor) : 'disponível'}</span>
         </h3>
@@ -467,6 +496,13 @@
         </a>
       </li>`;
     }).join('');
+
+    // toque no desenho (ou na etiqueta por cima dele) amplia o flash na tela
+    grid.addEventListener('click', (e) => {
+      if (!e.target.closest('.flash-card__zoom, .tag')) return;
+      const card = e.target.closest('.flash-card');
+      if (card) openLightbox(Number(card.dataset.index), $('.flash-card__zoom', card), 'flash');
+    });
   }
 
   /* =======================================================================
@@ -857,6 +893,7 @@
     initStyles();
     initPortfolio();
     initFlashes();
+    initLightbox();
     initBio();
     initValues();
     initTestimonials();
