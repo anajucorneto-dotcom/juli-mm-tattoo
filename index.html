@@ -346,7 +346,16 @@
             <h2 class="title-xl" id="flashes-title">Flashes <br>disponíveis</h2>
             <p>Flashes são desenhos autorais prontos, tatuados uma vez só. Gostou de um? Ele pode ser seu.</p>
           </div>
-          <ul class="flashes__grid" id="flashes-grid" data-stagger></ul>
+          <ul class="flashes__grid" id="flashes-grid" data-stagger data-limit></ul>
+
+          <!-- leva para a página com todos os flashes -->
+          <div class="flashes__more reveal">
+            <a class="btn btn--solid btn--lg" href="flashes.html">
+              <span class="btn__label">Ver todos os flashes</span>
+              <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <p class="flashes__count" data-flash-count></p>
+          </div>
         </div>
       </section>
 

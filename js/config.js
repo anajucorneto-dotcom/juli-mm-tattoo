@@ -132,8 +132,11 @@ window.SITE_CONFIG = {
      FLASHES DISPONÍVEIS
      - valor: opcional. Se ficar vazio (''), a etiqueta mostra "disponível".
      - Quando um flash for tatuado, apague a linha dele (ou troque por outro).
+     - A página inicial mostra só os primeiros (quantos: flashesNaInicial).
+       A página flashes.html ("Ver todos os flashes") mostra TODOS da lista.
      Nomes abaixo são EXEMPLOS.
      ----------------------------------------------------------------------- */
+  flashesNaInicial: 6,
   flashes: [
     { arquivo: 'img/flashes/flash-01.jpg', nome: 'Lua com rosas',       valor: '', alt: 'Desenho de lua crescente envolvida por rosas' },
     { arquivo: 'img/flashes/flash-02.jpg', nome: 'Gatinho bruxo',       valor: '', alt: 'Desenho de gato preto com chapéu de bruxa' },

@@ -1575,6 +1575,67 @@ section { position: relative; }
 .flashes__head .laco { top: -40px; right: -18px; width: 96px; transform: rotate(12deg); }
 @media (min-width: 768px) { .flashes__head .laco { width: 140px; top: -62px; right: -52px; } }
 
+/* botão "Ver todos os flashes" */
+.flashes__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: clamp(44px, 6vw, 70px);
+}
+.flashes__count {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--papel-claro);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cacau);
+}
+
+/* ---- Página flashes.html ---- */
+.flashes--page { padding-top: clamp(120px, 14vw, 170px); min-height: 100vh; }
+.flashes__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--papel-claro);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cacau);
+  transition: background .3s, color .3s;
+}
+.flashes__back svg { width: 1.1em; height: 1.1em; transform: rotate(180deg); }
+.flashes__back:hover { background: var(--vinho); color: var(--papel); }
+.flashes--page .flashes__head .flashes__count { justify-self: start; background: var(--ceu); }
+.flash-how {
+  display: grid;
+  gap: 22px;
+  margin-top: clamp(60px, 8vw, 100px);
+  padding: clamp(26px, 4vw, 46px);
+}
+.flash-how h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.flash-how ol { display: grid; gap: 18px; counter-reset: passo; }
+@media (min-width: 768px) { .flash-how ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; } }
+.flash-how li { counter-increment: passo; display: grid; gap: 6px; }
+.flash-how li::before {
+  content: counter(passo, decimal-leading-zero);
+  font-family: var(--font-impact);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ameixa);
+}
+.flash-how strong { font-size: 1.1rem; }
+.flash-how__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
 
 /* =========================================================================
    18. BIOSSEGURANÇA

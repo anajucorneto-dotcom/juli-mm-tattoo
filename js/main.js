@@ -440,9 +440,17 @@
      08. FLASHES
      ======================================================================= */
   function initFlashes() {
+    // contador "N desenhos disponíveis"
+    const total = C.flashes.length;
+    $$('[data-flash-count]').forEach((el) => {
+      el.textContent = total === 1 ? '1 desenho disponível agora' : `${total} desenhos disponíveis agora`;
+    });
+
     const grid = $('#flashes-grid');
     if (!grid) return;
-    grid.innerHTML = C.flashes.map((f, i) => {
+    // na página inicial (data-limit) mostra só os primeiros; em flashes.html, todos
+    const limit = grid.hasAttribute('data-limit') ? (C.flashesNaInicial || 6) : Infinity;
+    grid.innerHTML = C.flashes.slice(0, limit).map((f, i) => {
       const tag = filled(f.valor) ? f.valor : 'disponível';
       const msg = C.whatsapp.flash.replace('{flash}', f.nome);
       return `
@@ -687,13 +695,15 @@
     const onScroll = () => {
       const y = window.scrollY;
       header.classList.toggle('is-scrolled', y > 30);
-      if (float && hero) float.classList.toggle('is-visible', y > hero.offsetHeight * 0.8);
+      // sem hero (página de flashes): o botão aparece logo após começar a rolar
+      if (float) float.classList.toggle('is-visible', y > (hero ? hero.offsetHeight * 0.8 : 160));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
     // link ativo no menu
-    const links = $$('.nav__link');
+    // só os links "#secao" desta página (em flashes.html eles apontam para a inicial)
+    const links = $$('.nav__link').filter((a) => (a.getAttribute('href') || '').startsWith('#'));
     const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
@@ -856,7 +866,8 @@
 
     // Esc fecha o lightbox mesmo se o foco sair dele
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !$('#lightbox').hidden) closeLightbox();
+      const lb = $('#lightbox');
+      if (e.key === 'Escape' && lb && !lb.hidden) closeLightbox();
     });
   }
 

@@ -5,6 +5,7 @@ Feito em HTML, CSS e JavaScript puros: não tem framework nem etapa de build. D�
 
 ```
 /index.html        → estrutura da página, SEO e tags de compartilhamento
+/flashes.html      → página com TODOS os flashes (botão "Ver todos os flashes")
 /css/style.css     → visual (cores, fontes, layout, animações)
 /js/config.js      → ⭐ TODO o conteúdo editável (o arquivo que você vai mexer)
 /js/main.js        → lógica (monta as seções a partir do config, animações)
@@ -111,6 +112,8 @@ Se o estúdio tiver perfil no Google Meu Negócio, configure lá como **"área d
 - `valor` é opcional. Vazio (`''`) mostra **"disponível"** na etiqueta; preenchido (`'R$ 350'`) mostra o valor.
 - O botão "Quero esse flash" já abre o WhatsApp com o nome do flash na mensagem.
 - Quando um flash for tatuado, apague a linha dele.
+- A página inicial mostra só os primeiros flashes da lista (quantos: `flashesNaInicial`, no `config.js`). O botão **"Ver todos os flashes"** leva para `flashes.html`, que mostra a lista inteira. O contador "N desenhos disponíveis agora" se atualiza sozinho.
+- Não precisa mexer no `flashes.html`: ele lê a mesma lista do `config.js`.
 
 ## 5. Como trocar as fontes (Canva)
 
