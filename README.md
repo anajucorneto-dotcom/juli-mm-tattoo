@@ -28,7 +28,7 @@ Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, 
 
 | Onde aparece | Arquivo | Proporção |
 |---|---|---|
-| Topo (hero): Juli recortada, PNG **sem fundo** | `img/juli-hero.png` | 4:5 |
+| Topo (hero): Juli recortada, **sem fundo** (PNG ou WebP transparente) | `img/juli-hero.webp` | 4:5 |
 | Sobre: retrato da Juli | `img/juli-sobre.jpg` | 3:4 |
 | Sobre: foto secundária (presa com o botão) | `img/juli-desenhando.jpg` | 1:1 |
 | Processo: rabisco → esboço → desenho final | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
