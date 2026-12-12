@@ -958,21 +958,29 @@ section { position: relative; }
    abaixo do título; no desktop título e foto ficam em colunas separadas. */
 .hero__visual {
   position: relative;
-  width: min(66%, 320px);
-  margin: 28px 4% 0 auto;
+  width: min(78%, 360px);
+  margin: 28px 6% 0 auto;
 }
+/* Papel vinho atrás da foto. A caixa dele tem a mesma altura da foto
+   (as porcentagens de altura batem com as da foto), e se estende para os lados. */
 .hero__poly {
   position: absolute;
   z-index: 0;
-  inset: 26% -22% -10% -18%;
+  inset: 0 -18% 0 -16%;
   background: var(--tx-amassado) center / 600px auto, var(--vinho);
   background-blend-mode: overlay, normal;
-  clip-path: polygon(12% 8%, 100% 0, 92% 100%, 0 86%);
+  /* cantos (na escala da foto): sup. esq. 2%/30%, sup. dir. 116%/22%,
+     inf. dir. 106%/97%, inf. esq. -14%/86% */
+  clip-path: polygon(13.4% 30%, 98.5% 22%, 91% 97%, 1.5% 86%);
 }
+/* A foto recortada encaixa no papel: embaixo e na lateral esquerda ela é
+   cortada pela borda inclinada do papel; a cabeça sai livre por cima. */
 .hero__photo {
   position: relative;
   z-index: 2;
+  clip-path: polygon(-50% -60%, 150% -60%, 150% 101%, -14% 86%, 2% 30%, -50% 30%);
 }
+.hero__photo.is-missing { clip-path: none; }
 .hero__photo.is-missing .ph { opacity: .94; }
 
 
@@ -980,32 +988,32 @@ section { position: relative; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 @media (min-width: 600px) {
-  .hero__visual { width: min(56%, 380px); margin-top: 36px; }
+  .hero__visual { width: min(62%, 430px); margin-top: 36px; }
 }
 
 @media (min-width: 1024px) {
   .hero { min-height: min(100vh, 980px); }
   .hero__stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 37%);
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 46%);
     grid-template-rows: auto auto;
-    column-gap: clamp(64px, 7vw, 120px);
+    /* espaço extra: o papel vinho avança ~16% para a esquerda da foto */
+    column-gap: clamp(90px, 9vw, 170px);
     align-items: center;
   }
   .hero__title {
     grid-column: 1;
     grid-row: 1;
     /* a linha mais larga ("autoral,") mede ~3.15em: cabe na coluna da esquerda */
-    font-size: clamp(6rem, 10.6vw, 11.5rem);
+    font-size: clamp(6rem, 10.2vw, 9.2rem);
   }
   .hero__visual {
     grid-column: 2;
     grid-row: 1 / span 2;
-    width: 100%;
-    max-width: 440px;
-    margin: 0 0 0 auto;
+    width: 90%;
+    max-width: 500px;
+    margin: 0 8% 0 auto;
   }
-  .hero__poly { inset: 30% -14% -8% -10%; }
   .hero__bottom {
     grid-column: 1;
     grid-row: 2;
