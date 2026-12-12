@@ -9,6 +9,8 @@ Feito em HTML, CSS e JavaScript puros: não tem framework nem etapa de build. D�
 /js/config.js      → ⭐ TODO o conteúdo editável (o arquivo que você vai mexer)
 /js/main.js        → lógica (monta as seções a partir do config, animações)
 /img/              → fotos da Juli e do estúdio
+/img/textura/      → papel amassado, grão do papel e papel rasgado (identidade visual)
+/img/elementos/    → recortes da identidade visual: prendedores, botão, etiquetas, laço, bloco, papel preto
 /img/portfolio/    → fotos das tattoos
 /img/flashes/      → desenhos dos flashes
 /referencias/      → imagens de referência visual (não aparecem no site)
@@ -19,13 +21,13 @@ Feito em HTML, CSS e JavaScript puros: não tem framework nem etapa de build. D�
 
 ## 1. Como trocar as fotos
 
-Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, aparece um **placeholder listrado** com o nome do arquivo esperado e a proporção. Para trocar, salve a foto **com o nome exato** na pasta certa. Não precisa mexer em código.
+Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, aparece um **placeholder de papel amassado vinho** com o nome do arquivo esperado e a proporção. Para trocar, salve a foto **com o nome exato** na pasta certa. Não precisa mexer em código.
 
 | Onde aparece | Arquivo | Proporção |
 |---|---|---|
 | Topo (hero): Juli recortada, PNG **sem fundo** | `img/juli-hero.png` | 4:5 |
 | Sobre: retrato da Juli | `img/juli-sobre.jpg` | 3:4 |
-| Sobre: foto secundária (presa com alfinete) | `img/juli-desenhando.jpg` | 1:1 |
+| Sobre: foto secundária (presa com o botão) | `img/juli-desenhando.jpg` | 1:1 |
 | Processo: rabisco → esboço → desenho final | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
 | Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 16:10 |
 | Portfólio: 12 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-12.jpg` | 4:5 |
@@ -38,6 +40,29 @@ Dicas:
 - **Peso:** exporte com no máximo ~1600 px no lado maior e comprima (ex.: [squoosh.app](https://squoosh.app)). Fotos leves deixam o site rápido no celular.
 - **Nomes:** tudo minúsculo, sem acento e sem espaço, exatamente como na tabela.
 - **Logo:** se existir `img/logo.svg`, ele substitui o texto "Juli MM Tattoo" no topo e no rodapé. Se não existir, fica o texto.
+
+### Identidade visual (papéis, prendedores e etiquetas)
+
+Os elementos gráficos do site saem das fotos de identidade visual. Elas já foram recortadas e otimizadas, e não precisam ser trocadas:
+
+| Elemento | Arquivo | Onde aparece |
+|---|---|---|
+| Papel amassado preto | `img/textura/papel-amassado-preto.jpg` | fundo das seções pretas e da faixa de estilos |
+| Relevo do papel amassado vinho | `img/textura/papel-amassado-relevo.jpg` | fundo das seções vinho, uva e cacau, nos selos de valores e nos placeholders |
+| Grão do papel creme | `img/textura/papel-creme-grao.jpg` | fundo das seções claras e dos cartões |
+| Papel rasgado com rolinho | `img/textura/rasgo-faixa.jpg` | frase do manifesto |
+| Contorno do rasgo | `img/textura/rasgo-sobe.webp`, `rasgo-desce.webp` | bordas rasgadas entre as seções |
+| Prendedor vermelho | `img/elementos/prendedor-vermelho.webp` | retrato do Sobre |
+| Prendedor preto | `img/elementos/prendedor-preto.webp` | fotos do Processo |
+| Prendedor de papel vermelho | `img/elementos/prendedor-papel.webp` | formulário e depoimentos |
+| Botão preto | `img/elementos/botao.webp` | foto "Juli desenhando" |
+| Etiqueta kraft | `img/elementos/etiqueta-kraft.webp` | Sobre ("arte autoral, feita com você") |
+| Etiquetas vinho | `img/elementos/etiquetas-vinho.webp` | preço/"disponível" dos flashes |
+| Laço xadrez | `img/elementos/laco.webp` | cartão dos Flashes |
+| Bloco kraft com prendedor | `img/elementos/bloco-kraft.webp` | título do FAQ |
+| Papel preto rasgado | `img/elementos/papel-preto.webp` | cartão "Estúdio privativo" (Contato) |
+
+> As cores do papel amassado acompanham a paleta: o relevo da foto é aplicado por cima da cor de cada seção, então trocar `--vinho`, `--uva` ou `--cacau` no `style.css` muda o papel junto.
 
 ## 2. Como editar o `config.js`
 

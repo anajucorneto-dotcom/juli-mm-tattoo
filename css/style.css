@@ -25,8 +25,8 @@
    01. Variáveis (paleta, fontes, medidas)
    02. Base e reset
    03. Utilitários (container, sr-only, foco, skip link)
-   04. Texturas, listras e papel rasgado
-   05. Elementos de colagem (clipe, alfinete, etiqueta, selo, adesivo)
+   04. Texturas (papel amassado, grão), listras e papel rasgado
+   05. Elementos de colagem (prendedores, botão, etiquetas, laço, selo)
    06. Imagens e placeholders
    07. Botões e links
    08. Cabeçalhos de seção e títulos
@@ -93,6 +93,18 @@
 
   /* Cor do foco (troca nas seções escuras) */
   --focus: var(--ameixa);
+
+  /* Texturas tiradas das fotos de identidade visual (img/textura) */
+  --tx-amassado: url("../img/textura/papel-amassado-relevo.jpg"); /* relevo do papel amassado vinho, aplicado sobre a cor da seção */
+  --tx-preto:    url("../img/textura/papel-amassado-preto.jpg");  /* papel amassado preto */
+  --tx-grao:     url("../img/textura/papel-creme-grao.jpg");      /* grão do papel creme */
+  --tx-rasgo-sobe:  url("../img/textura/rasgo-sobe.webp");        /* borda rasgada: papel embaixo, rasgo em cima */
+  --tx-rasgo-desce: url("../img/textura/rasgo-desce.webp");       /* borda rasgada: papel em cima, rasgo embaixo */
+
+  /* textura padrão de cada seção (as classes de seção trocam) */
+  --sec-tex: none;
+  --sec-tex-size: auto;
+  --sec-tex-blend: normal;
 }
 
 
@@ -199,24 +211,41 @@ main:focus { outline: none; }
 
 /* Seções: cores de fundo */
 section { position: relative; }
-.sec--vinho { background: var(--vinho); color: var(--papel); --sec-bg: var(--vinho); --focus: var(--areia); }
-.sec--preto { background: var(--preto); color: var(--papel); --sec-bg: var(--preto); --focus: var(--areia); }
-.sec--cacau { background: var(--cacau); color: var(--papel); --sec-bg: var(--cacau); --focus: var(--areia); }
-.sec--uva   { background: var(--uva);   color: var(--papel); --sec-bg: var(--uva);   --focus: var(--areia); }
+.sec--vinho { color: var(--papel); --sec-bg: var(--vinho); --focus: var(--areia); }
+.sec--preto { color: var(--papel); --sec-bg: #111;         --focus: var(--areia); }
+.sec--cacau { color: var(--papel); --sec-bg: var(--cacau); --focus: var(--areia); }
+.sec--uva   { color: var(--papel); --sec-bg: var(--uva);   --focus: var(--areia); }
+
+/* Papel amassado: o relevo da foto do papel vinho é aplicado sobre a cor de cada seção;
+   nas seções pretas entra a foto do papel amassado preto */
+.sec--vinho, .sec--cacau, .sec--uva, .tx-amassado {
+  --sec-tex: var(--tx-amassado);
+  --sec-tex-size: cover;
+  --sec-tex-blend: overlay;
+}
+.sec--preto, .tx-preto {
+  --sec-tex: var(--tx-preto);
+  --sec-tex-size: cover;
+  --sec-tex-blend: normal;
+}
+.sec--vinho, .sec--cacau, .sec--uva, .sec--preto, .texture-paper, .tx-amassado, .tx-preto {
+  background: var(--sec-tex) 50% 0 / var(--sec-tex-size), var(--sec-bg);
+  background-blend-mode: var(--sec-tex-blend), normal;
+}
+.tx-amassado { --sec-bg: var(--vinho); }
+.tx-preto { --sec-bg: #111; }
 
 
 /* =========================================================================
    04. TEXTURAS, LISTRAS E PAPEL RASGADO
    ========================================================================= */
 
-/* Textura de papel (ruído SVG bem sutil) */
+/* Papel creme com o grão real da foto do papel rasgado */
 .texture-paper {
   --sec-bg: var(--papel);
-  background-color: var(--papel);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .09 0 0 0 0 .11 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.35), transparent 55%),
-    radial-gradient(ellipse at 90% 90%, rgba(143,63,109,.06), transparent 60%);
+  --sec-tex: var(--tx-grao);
+  --sec-tex-size: 710px auto;
+  --sec-tex-blend: overlay;
   color: var(--cacau);
 }
 
@@ -227,25 +256,75 @@ section { position: relative; }
   background-image: repeating-linear-gradient(90deg, var(--ceu) 0 30px, var(--papel) 30px 60px);
 }
 
-/* Borda de papel rasgado no topo de uma seção.
-   Fica dentro da seção de baixo, com a cor dela, "mordendo" a seção de cima. */
+/* Borda de papel rasgado (contorno tirado da foto do papel rasgado).
+   .torn        → fica no topo da seção de baixo e "morde" a seção de cima
+                  com o papel da própria seção (fibras claras na ponta).
+   .torn--desce → o papel creme da seção de cima desce por cima da seção
+                  escura, com sombra (como na foto). */
 .torn {
+  --rasgo: var(--tx-rasgo-sobe);
+  --rasgo-h: 52px;   /* altura do contorno rasgado */
+  --emenda: 30px;    /* quanto entra na seção (some num degradê) */
   position: absolute;
   left: 0; right: 0;
-  top: -26px;
-  height: 28px;
+  top: calc((var(--rasgo-h) - 12px) * -1);
+  height: calc(var(--rasgo-h) - 12px + var(--emenda));
   z-index: 3;
   pointer-events: none;
-  /* fibra clara do papel rasgado */
-  filter: drop-shadow(0 -4px 0 rgba(243, 238, 226, .55));
+  filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, .18));
 }
 .torn::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--sec-bg, var(--papel));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40L0 17L26 27L38 21L61 30L87 12L95 25L111 27L126 16L149 27L174 25L194 30L206 17L218 26L238 10L248 15L274 11L291 10L307 25L327 23L347 28L369 14L388 13L397 14L420 16L436 23L453 23L477 22L503 21L528 28L549 28L564 20L572 18L585 20L610 28L636 13L650 30L676 18L693 13L703 25L726 12L745 12L766 14L774 19L795 23L806 11L815 22L841 20L866 18L890 17L899 19L907 12L918 29L943 11L957 23L974 29L990 14L999 20L1017 21L1029 22L1049 24L1073 22L1098 13L1122 18L1143 30L1158 19L1179 18L1200 19L1200 40Z'/%3E%3C/svg%3E") left bottom / 1200px 100% repeat-x;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40L0 17L26 27L38 21L61 30L87 12L95 25L111 27L126 16L149 27L174 25L194 30L206 17L218 26L238 10L248 15L274 11L291 10L307 25L327 23L347 28L369 14L388 13L397 14L420 16L436 23L453 23L477 22L503 21L528 28L549 28L564 20L572 18L585 20L610 28L636 13L650 30L676 18L693 13L703 25L726 12L745 12L766 14L774 19L795 23L806 11L815 22L841 20L866 18L890 17L899 19L907 12L918 29L943 11L957 23L974 29L990 14L999 20L1017 21L1029 22L1049 24L1073 22L1098 13L1122 18L1143 30L1158 19L1179 18L1200 19L1200 40Z'/%3E%3C/svg%3E") left bottom / 1200px 100% repeat-x;
+  background:
+    var(--rasgo) left top / auto var(--rasgo-h) repeat-x,
+    var(--sec-tex) 50% 0 / var(--sec-tex-size),
+    var(--sec-bg);
+  background-blend-mode: overlay, var(--sec-tex-blend), normal;
+  -webkit-mask:
+    linear-gradient(#000 calc(100% - var(--emenda)), transparent),
+    var(--rasgo) left top / auto var(--rasgo-h) repeat-x,
+    linear-gradient(#000 0 0) left calc(var(--rasgo-h) - 2px) / 100% 100% no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+          mask:
+    linear-gradient(#000 calc(100% - var(--emenda)), transparent),
+    var(--rasgo) left top / auto var(--rasgo-h) repeat-x,
+    linear-gradient(#000 0 0) left calc(var(--rasgo-h) - 2px) / 100% 100% no-repeat;
+          mask-composite: intersect, add;
+}
+/* papel creme da seção de cima descendo por cima da seção escura */
+.torn--desce {
+  --rasgo: var(--tx-rasgo-desce);
+  --rasgo-h: 66px;
+  --sec-bg: var(--papel);
+  --sec-tex: var(--tx-grao);
+  --sec-tex-size: 710px auto;
+  --sec-tex-blend: overlay;
+  --emenda: 0px;
+  top: 0;
+  height: calc(var(--rasgo-h) + var(--emenda));
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .55));
+}
+.torn--desce::before {
+  background:
+    var(--rasgo) left bottom / auto var(--rasgo-h) repeat-x,
+    var(--sec-tex) 0 0 / var(--sec-tex-size),
+    var(--sec-bg);
+  -webkit-mask:
+    linear-gradient(transparent, #000 var(--emenda)),
+    var(--rasgo) left bottom / auto var(--rasgo-h) repeat-x,
+    linear-gradient(#000 0 0) left top / 100% calc(100% - var(--rasgo-h) + 2px) no-repeat;
+          mask:
+    linear-gradient(transparent, #000 var(--emenda)),
+    var(--rasgo) left bottom / auto var(--rasgo-h) repeat-x,
+    linear-gradient(#000 0 0) left top / 100% calc(100% - var(--rasgo-h) + 2px) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+          mask-composite: intersect, add;
+}
+@media (min-width: 900px) {
+  .torn { --rasgo-h: 64px; }
+  .torn--desce { --rasgo-h: 82px; }
 }
 
 
@@ -253,38 +332,50 @@ section { position: relative; }
    05. ELEMENTOS DE COLAGEM
    ========================================================================= */
 
-/* Clipe de papel */
+/* Prendedores e botão: recortes das fotos de identidade visual (img/elementos) */
 .clip {
   position: absolute;
   z-index: 4;
-  top: -34px;
+  top: -30px;
   left: 22%;
-  width: 26px;
-  height: 66px;
-  transform: rotate(-8deg);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 80'%3E%3Cpath d='M13 26V60a4.5 4.5 0 0 0 9 0V12a7 7 0 0 0-14 0v52a10 10 0 0 0 20 0V30' fill='none' stroke='%237d726b' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M13 26V60a4.5 4.5 0 0 0 9 0V12a7 7 0 0 0-14 0v52a10 10 0 0 0 20 0V30' fill='none' stroke='%23f3eee2' stroke-width='.8' stroke-linecap='round' opacity='.75' transform='translate(-.6 -.6)'/%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(1px 2px 1px rgba(0,0,0,.25));
+  width: 70px;
+  height: 56px;
+  transform: rotate(-5deg);
+  background: url("../img/elementos/prendedor-vermelho.webp") center / contain no-repeat;
+  filter: drop-shadow(1px 4px 3px rgba(0,0,0,.35));
 }
-/* Prendedor grande (binder clip vinho) */
+.clip--preto { background-image: url("../img/elementos/prendedor-preto.webp"); width: 58px; height: 50px; }
+/* Prendedor de papel (binder clip vermelho) */
 .clip--big {
-  width: 64px;
-  height: 72px;
+  width: 50px;
+  height: 56px;
   top: -40px;
   left: 50%;
-  transform: translateX(-50%) rotate(4deg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M20 36C13 16 22 4 32 4s19 12 12 32' fill='none' stroke='%23716864' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M24 36C19 20 25 11 32 11s13 9 8 25' fill='none' stroke='%23a59a92' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M5 34h54l-7 34H12z' fill='%234e0535'/%3E%3Cpath d='M9 38h46' stroke='%238f3f6d' stroke-width='2.4'/%3E%3Cpath d='M14 62h36' stroke='%2334161d' stroke-width='2' opacity='.5'/%3E%3C/svg%3E");
+  transform: translateX(-50%) rotate(3deg);
+  background-image: url("../img/elementos/prendedor-papel.webp");
 }
 
-/* Alfinete (tachinha) */
+/* Botão preto "costurado" (no lugar da tachinha) */
 .pin {
   position: absolute;
   z-index: 4;
-  top: -14px;
+  top: -18px;
   left: 50%;
-  width: 34px;
-  height: 34px;
-  transform: translateX(-50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cellipse cx='21' cy='25' rx='9' ry='4' fill='%23000' opacity='.22'/%3E%3Cpath d='M17 18l5 9' stroke='%237d726b' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='14' r='10' fill='%238f3f6d' stroke='%234e0535' stroke-width='1.2'/%3E%3Ccircle cx='12.5' cy='10.5' r='3.2' fill='%23fff' opacity='.45'/%3E%3C/svg%3E") center / contain no-repeat;
+  width: 40px;
+  height: 40px;
+  transform: translateX(-50%) rotate(12deg);
+  background: url("../img/elementos/botao.webp") center / contain no-repeat;
+  filter: drop-shadow(1px 3px 2px rgba(0,0,0,.35));
+}
+
+/* Laço xadrez */
+.laco {
+  position: absolute;
+  z-index: 4;
+  width: 110px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(1px 5px 4px rgba(0,0,0,.3));
 }
 
 /* Foto presa (moldura branca de polaroid) */
@@ -297,52 +388,48 @@ section { position: relative; }
 }
 .pinned .media { --media-radius: 3px; }
 
-/* Etiqueta-chaveiro (pendurada, balança) */
-.keytag {
-  --rot: -12deg;
-  --tag-bg: var(--vinho);
-  --tag-fg: var(--papel);
+/* Etiquetas penduradas (fotos recortadas) com texto por cima; balançam de leve */
+.tag {
+  --rot: 0deg;
   position: absolute;
   z-index: 5;
-  width: 62px;
-  transform-origin: 50% 6px;
   transform: rotate(var(--rot));
   animation: swing 5s ease-in-out infinite;
   pointer-events: auto;
 }
-.keytag:hover { animation-duration: 1.4s; }
-.keytag__ring {
-  display: block;
-  width: 26px; height: 26px;
-  margin: 0 auto -15px;
-  border: 2.5px solid var(--areia);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.15);
-  position: relative;
-  z-index: 1;
-}
-.keytag__body {
-  position: relative;
+.tag:hover { animation-duration: 1.4s; }
+.tag img { width: 100%; height: auto; filter: drop-shadow(0 8px 8px rgba(0,0,0,.28)); }
+.tag__text {
+  position: absolute;
   display: grid;
   place-items: center;
-  min-height: 150px;
-  padding: 30px 6px 14px;
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-  clip-path: polygon(28% 0, 72% 0, 100% 14%, 100% 88%, 76% 100%, 24% 100%, 0 88%, 0 14%);
-  -webkit-mask: radial-gradient(circle at 50% 13px, transparent 5px, #000 5.5px);
-          mask: radial-gradient(circle at 50% 13px, transparent 5px, #000 5.5px);
-  filter: drop-shadow(0 6px 8px rgba(0,0,0,.25));
-}
-.keytag__body > span {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-impact);
-  font-size: 15px;
-  letter-spacing: .04em;
-  line-height: 1.1;
-  text-transform: uppercase;
   text-align: center;
+  line-height: 1.05;
+}
+/* etiqueta de papel kraft (barbante no canto de cima) */
+.tag--kraft { width: 200px; transform-origin: 6% 2%; }
+.tag--kraft .tag__text {
+  left: 67%; top: 70%;
+  width: 52%;
+  transform: translate(-50%, -50%) rotate(29deg);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--cacau);
+  white-space: nowrap;
+}
+/* etiquetas vinho penduradas pelo fio */
+.tag--vinho { width: 56px; transform-origin: 50% 0; }
+.tag--vinho .tag__text {
+  left: 6%; right: 14%;
+  top: 44%; bottom: 4%;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-impact);
+  font-size: 13px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--areia);
 }
 @keyframes swing {
   0%, 100% { transform: rotate(var(--rot)); }
@@ -412,10 +499,10 @@ section { position: relative; }
   place-items: center;
   padding: 14px;
   text-align: center;
-  border: 2px dashed var(--areia);
+  border: 2px dashed rgba(215,182,148,.7);
   border-radius: inherit;
-  background:
-    repeating-linear-gradient(135deg, var(--cacau) 0 16px, var(--vinho) 16px 32px);
+  background: var(--tx-amassado) center / 700px auto, var(--vinho);
+  background-blend-mode: overlay, normal;
 }
 .media .ph::before {
   /* luazinha decorativa */
@@ -781,10 +868,11 @@ section { position: relative; }
   isolation: isolate;
   overflow: hidden;
   padding: calc(var(--header-h) + 40px) 0 clamp(70px, 9vw, 120px);
-  background-color: var(--papel);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .09 0 0 0 0 .11 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 30% 0%, rgba(255,255,255,.5), transparent 60%);
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255,255,255,.45), transparent 60%),
+    var(--tx-grao) 0 0 / 710px auto,
+    var(--papel);
+  background-blend-mode: normal, overlay, normal;
 }
 @media (min-width: 1200px) { .hero { padding-top: calc(var(--header-h) + 50px); } }
 
@@ -863,7 +951,8 @@ section { position: relative; }
   position: absolute;
   z-index: 0;
   inset: 26% -30% -10% -26%;
-  background: var(--vinho);
+  background: var(--tx-amassado) center / 900px auto, var(--vinho);
+  background-blend-mode: overlay, normal;
   clip-path: polygon(12% 8%, 100% 0, 92% 100%, 0 86%);
 }
 .hero__photo {
@@ -909,7 +998,7 @@ section { position: relative; }
    ========================================================================= */
 .marquee {
   overflow: hidden;
-  background: var(--preto);
+  background: var(--tx-preto) 50% 40% / cover, #111;
   color: var(--papel);
   padding: 18px 0 16px;
   border-block: 1px solid rgba(215,182,148,.25);
@@ -940,19 +1029,51 @@ section { position: relative; }
 /* =========================================================================
    12. MANIFESTO
    ========================================================================= */
-.manifesto { padding: var(--sec-pad) 0 calc(var(--sec-pad) * .8); text-align: center; }
-.manifesto__inner { display: grid; justify-items: center; gap: clamp(22px, 3vw, 36px); }
+.manifesto { padding: clamp(40px, 6vw, 70px) 0 clamp(70px, 9vw, 110px); text-align: center; }
+/* foto do papel rasgado: a faixa vinho entra pela esquerda e termina no rolinho */
+.manifesto__rasgo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 1180px;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(270deg, transparent, #000 9%);
+  -webkit-mask-composite: source-in;
+          mask:
+    linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(270deg, transparent, #000 9%);
+          mask-composite: intersect;
+}
+.manifesto__rasgo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+  filter: brightness(.95) saturate(.95);
+}
 .manifesto__quote {
-  max-width: 16ch;
+  position: absolute;
+  top: 39%; bottom: 35%;
+  left: 5%; right: 27%;
+  display: grid;
+  place-items: center;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.4rem, 7vw, 6rem);
-  line-height: 1;
-  letter-spacing: -.03em;
-  color: var(--cacau);
+  font-size: clamp(1.3rem, 6.2vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  color: var(--papel);
+  text-wrap: balance;
 }
-.manifesto__quote em { color: var(--vinho); font-weight: 400; }
-.manifesto__art { width: min(640px, 100%); height: auto; color: var(--vinho); }
+.manifesto__quote em { color: var(--areia); font-weight: 400; }
+@media (min-width: 700px) {
+  .manifesto__rasgo { aspect-ratio: 735 / 550; }
+  .manifesto__quote { left: 4%; right: 24%; font-size: clamp(1.9rem, 4.2vw, 4rem); }
+}
+.manifesto__inner { display: grid; justify-items: center; gap: clamp(10px, 2vw, 20px); }
+.manifesto__art { width: min(520px, 90%); height: auto; color: var(--vinho); }
 
 /* SVGs que se desenham com a rolagem (o JS define --p de 0 a 1) */
 .draw-on-scroll path {
@@ -1000,7 +1121,7 @@ section { position: relative; }
   padding-bottom: 18%;
 }
 .about__portrait { width: 74%; transform: rotate(-3deg); }
-.about__portrait .clip { left: 18%; }
+.about__portrait .clip { left: 14%; }
 .about__drawing {
   position: absolute;
   right: 0;
@@ -1029,7 +1150,7 @@ section { position: relative; }
   line-height: 1;
 }
 .about__sign::before { content: "— "; }
-.keytag--about { top: -16px; right: 18px; --rot: 10deg; }
+.tag--about { top: -46px; right: -6px; width: 170px; --rot: -4deg; }
 
 @media (min-width: 900px) {
   .notebook { margin-left: 22px; }
@@ -1050,8 +1171,9 @@ section { position: relative; }
       linear-gradient(90deg, transparent 52px, rgba(143,63,109,.35) 52px 53px, transparent 53px),
       repeating-linear-gradient(180deg, transparent 0 33px, rgba(78,5,53,.11) 33px 34px);
   }
-  .keytag--about { top: -26px; right: -20px; }
-  .notebook__text { padding-right: 56px; }
+  .tag--about { top: -64px; right: -34px; width: 220px; }
+  .tag--about .tag__text { font-size: 17px; }
+  .notebook__text { padding-right: 20px; }
 }
 
 
@@ -1115,6 +1237,8 @@ section { position: relative; }
   margin-top: clamp(56px, 8vw, 90px);
 }
 .journey__item { padding: 6px 6px 10px; }
+.journey__item .clip { left: 50%; top: -24px; width: 46px; height: 40px; transform: translateX(-50%) rotate(-3deg); }
+@media (min-width: 768px) { .journey__item .clip { top: -30px; width: 62px; height: 54px; } }
 .journey__item:nth-child(1) { rotate: -3deg; }
 .journey__item:nth-child(2) { margin-top: 24px; rotate: 1deg; }
 .journey__item:nth-child(3) { rotate: 3deg; }
@@ -1344,26 +1468,22 @@ section { position: relative; }
   line-height: 1.15;
 }
 .flash-card .btn { margin-top: auto; width: 100%; font-size: 14px; padding-inline: .8em; }
-.flash-card .keytag {
-  top: -22px;
-  right: 8px;
-  width: 50px;
-  --rot: -22deg;
-}
-.flash-card .keytag__body { min-height: 112px; padding-top: 28px; }
-.flash-card .keytag__body > span { font-size: 13px; }
-.flash-card:nth-child(3n+2) .keytag { --tag-bg: var(--ceu); --tag-fg: var(--cacau); --rot: 16deg; }
-.flash-card:nth-child(3n) .keytag { --tag-bg: var(--ameixa); --rot: -10deg; }
+.flash-card .tag--vinho { top: -44px; right: 10px; --rot: -6deg; }
+.flash-card:nth-child(3n+2) .tag--vinho { --rot: 7deg; }
+.flash-card:nth-child(3n) .tag--vinho { --rot: -2deg; }
 @media (min-width: 768px) {
-  .flash-card .keytag { width: 58px; right: 14px; }
-  .flash-card .keytag__body { min-height: 130px; }
+  .flash-card .tag--vinho { width: 66px; top: -54px; right: 18px; }
+  .flash-card .tag--vinho .tag__text { font-size: 14px; }
 }
+.flashes__head { position: relative; }
+.flashes__head .laco { top: -40px; right: -18px; width: 96px; transform: rotate(12deg); }
+@media (min-width: 768px) { .flashes__head .laco { width: 140px; top: -62px; right: -52px; } }
 
 
 /* =========================================================================
    18. BIOSSEGURANÇA
    ========================================================================= */
-.bio { padding: var(--sec-pad) 0; background: radial-gradient(ellipse at 80% 0%, rgba(78,5,53,.45), transparent 60%), var(--preto); }
+.bio { padding: var(--sec-pad) 0; }
 .bio__grid { display: grid; gap: clamp(36px, 6vw, 80px); align-items: center; }
 @media (min-width: 1000px) { .bio__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .bio__media { position: relative; }
@@ -1420,7 +1540,8 @@ section { position: relative; }
 .value:nth-child(4n+4) .value__stamp { --stamp-bg: var(--uva); }
 .value__inner {
   height: 100%;
-  background: var(--stamp-bg);
+  background: var(--tx-amassado) center / 700px auto, var(--stamp-bg);
+  background-blend-mode: overlay, normal;
   color: var(--stamp-fg);
 }
 .value__content {
@@ -1463,17 +1584,22 @@ section { position: relative; }
   .testimonials__track { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; overflow: visible; cursor: auto; }
 }
 .testimonial {
+  position: relative;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   gap: 20px;
   min-height: 280px;
-  padding: 30px 26px 26px;
-  border-radius: var(--r-card);
-  background: var(--papel);
+  padding: 40px 26px 26px;
+  border-radius: 16px;
+  background: var(--tx-grao) 0 0 / 710px auto, var(--papel-claro);
+  background-blend-mode: overlay, normal;
   color: var(--cacau);
+  box-shadow: 0 2px 0 #d9d1c2, 0 26px 40px -24px rgba(0,0,0,.6);
   user-select: none;
 }
+.testimonial .clip--big { top: -22px; }
+.testimonials__track { padding-top: 34px; }
 .testimonial__mark { font-family: var(--font-display); font-size: 5rem; line-height: .6; color: var(--ameixa); height: 34px; }
 .testimonial__text { font-size: 1.12rem; line-height: 1.55; flex: 1; }
 .testimonial__who { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(52,22,29,.15); font-weight: 700; }
@@ -1491,16 +1617,12 @@ section { position: relative; }
   max-width: 780px;
   margin: 40px auto 0;
   padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 60px) clamp(30px, 5vw, 54px);
-  border-radius: var(--r-card);
+  border-radius: 18px;
   color: var(--cacau);
   --focus: var(--ameixa);
-  background-color: var(--papel-claro);
-  background-image:
-    linear-gradient(rgba(78,5,53,.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(78,5,53,.1) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
-  box-shadow: 0 40px 70px -40px rgba(0,0,0,.8);
+  background: var(--tx-grao) 0 0 / 710px auto, var(--papel-claro);
+  background-blend-mode: overlay, normal;
+  box-shadow: 0 3px 0 #d9d1c2, 0 40px 70px -40px rgba(0,0,0,.8);
 }
 .quote__title {
   font-family: var(--font-display);
@@ -1615,41 +1737,26 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
 .faq__inner { position: relative; padding-top: clamp(60px, 8vw, 100px); }
 .faq__note-wrap {
   position: relative;
-  width: min(100%, 420px);
-  margin: 0 auto clamp(50px, 7vw, 80px);
-  padding: 20px 0;
-}
-.faq__poly {
-  position: absolute;
-  inset: 4% -6% -4% 10%;
-  background: var(--vinho);
-  transform: rotate(8deg);
-  border-radius: 6px;
+  width: min(100%, 400px);
+  margin: 0 auto clamp(40px, 6vw, 70px);
 }
 .faq__note {
   position: relative;
-  padding: 70px 30px 60px;
-  background: var(--papel-claro);
-  border-radius: 4px;
   transform: rotate(-3deg);
-  box-shadow: 0 24px 40px -20px rgba(0,0,0,.5);
-  text-align: center;
 }
-.faq__note::after {
-  /* dobrinha no canto */
-  content: "";
-  position: absolute;
-  right: 0; bottom: 0;
-  width: 34px; height: 34px;
-  background: linear-gradient(135deg, var(--papel) 50%, rgba(0,0,0,.12) 50%);
-  border-top-left-radius: 6px;
-}
+.faq__note img { width: 100%; height: auto; filter: drop-shadow(0 22px 22px rgba(0,0,0,.35)); }
 .faq__title {
+  position: absolute;
+  left: 19%; right: 19%;
+  top: 22%; bottom: 12%;
+  display: grid;
+  place-items: center;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.3rem, 6vw, 3.5rem);
+  font-size: clamp(1.45rem, 6.4vw, 2.2rem);
   line-height: 1;
   letter-spacing: -.02em;
+  text-align: center;
   text-transform: uppercase;
   color: var(--vinho);
 }
@@ -1745,37 +1852,36 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
 .contact__hours-line { display: block; }
 .contact__note { display: block; margin-top: 6px; font-size: .95rem; opacity: .85; max-width: 42ch; }
 
-/* Cartão ilustrado da localização (no lugar do mapa) */
+/* Papel preto rasgado com prendedor (foto recortada), no lugar do mapa */
 .loc-card {
   position: relative;
+  justify-self: center;
+  width: min(100%, 380px);
+  aspect-ratio: 473 / 752;
+  color: var(--papel);
+  text-align: center;
+  transform: rotate(2.5deg);
+}
+.loc-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 26px 26px rgba(0,0,0,.45));
+}
+.loc-card__body {
+  position: absolute;
+  left: 12%; right: 18%;
+  top: 16%; bottom: 14%;
   display: grid;
   justify-items: center;
   align-content: center;
   gap: 6px;
-  aspect-ratio: 4 / 3;
-  padding: 30px 24px;
-  border-radius: var(--r-card);
-  background:
-    radial-gradient(ellipse at 50% 30%, rgba(215,182,148,.16), transparent 60%),
-    var(--cacau);
-  color: var(--papel);
-  text-align: center;
-  overflow: hidden;
-  isolation: isolate;
-}
-.loc-card::before {
-  /* moldura tracejada interna */
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1.5px dashed rgba(215,182,148,.55);
-  border-radius: calc(var(--r-card) - 10px);
-  pointer-events: none;
 }
 .loc-card__art {
-  width: clamp(110px, 16vw, 170px);
+  width: clamp(96px, 13vw, 140px);
   height: auto;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: var(--areia);
 }
 .loc-card__kicker {
@@ -1788,19 +1894,18 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
 .loc-card__title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
   line-height: 1;
   letter-spacing: -.02em;
 }
 .loc-card__title em { color: var(--areia); font-weight: 400; }
 .loc-card__city { font-size: 1.05rem; opacity: .9; }
-@media (max-width: 479px) { .loc-card { aspect-ratio: auto; padding: 40px 24px; } }
 
 
 /* =========================================================================
    26. FOOTER
    ========================================================================= */
-.footer { background: var(--vinho); padding: 0 12px 12px; }
+.footer { background: var(--tx-amassado) 50% 100% / cover, var(--vinho); background-blend-mode: overlay, normal; padding: 0 12px 12px; }
 @media (min-width: 768px) { .footer { padding: 0 20px 20px; } }
 .footer__card {
   display: grid;
@@ -1808,7 +1913,8 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
   gap: 14px;
   padding: clamp(40px, 6vw, 64px) 20px clamp(30px, 4vw, 40px);
   border-radius: var(--r-card);
-  background: var(--papel);
+  background: var(--tx-grao) 0 0 / 710px auto, var(--papel);
+  background-blend-mode: overlay, normal;
   color: var(--cacau);
   text-align: center;
 }
@@ -1959,7 +2065,7 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
   .marquee__group { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
   .grain { animation: none; }
   .hero__light { display: none; }
-  .keytag, .final__ink { animation: none !important; }
+  .tag, .final__ink { animation: none !important; }
   .ink { stroke-dashoffset: 0; }
   .wa-float::after { display: none; }
   [data-parallax] { translate: none !important; }

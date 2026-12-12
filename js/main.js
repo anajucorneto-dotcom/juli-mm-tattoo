@@ -447,9 +447,9 @@
       const msg = C.whatsapp.flash.replace('{flash}', f.nome);
       return `
       <li class="flash-card">
-        <div class="keytag" aria-hidden="true">
-          <span class="keytag__ring"></span>
-          <span class="keytag__body"><span>${esc(tag)}</span></span>
+        <div class="tag tag--vinho" aria-hidden="true">
+          <img src="img/elementos/etiquetas-vinho.webp" alt="" width="240" height="550" loading="lazy" decoding="async">
+          <span class="tag__text">${esc(tag)}</span>
         </div>
         ${media({ src: f.arquivo, alt: f.alt, ratio: '1 / 1', label: `FLASH ${pad(i + 1, 2)} — 1:1 — ${f.arquivo}` })}
         <h3 class="flash-card__name">${esc(f.nome)}
@@ -471,6 +471,7 @@
     if (!track) return;
     track.innerHTML = C.depoimentos.map((d) => `
       <li class="testimonial">
+        <span class="clip clip--big" aria-hidden="true"></span>
         <span class="testimonial__mark" aria-hidden="true">“</span>
         <blockquote class="testimonial__text"><p>${esc(d.texto)}</p></blockquote>
         <p class="testimonial__who">

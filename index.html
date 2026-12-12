@@ -179,10 +179,12 @@
 
       <!-- ===================== 3. MANIFESTO ===================== -->
       <section class="manifesto texture-paper" aria-labelledby="manifesto-title">
+        <div class="manifesto__rasgo reveal">
+          <!-- foto do papel rasgado (identidade visual): a frase fica na faixa vinho -->
+          <img src="img/textura/rasgo-faixa.jpg" alt="" width="735" height="550" loading="lazy" decoding="async">
+          <h2 class="manifesto__quote" id="manifesto-title"><span>“Toda ideia encontra um <em>traço</em> próprio.”</span></h2>
+        </div>
         <div class="container manifesto__inner">
-          <h2 class="manifesto__quote reveal" id="manifesto-title">
-            “Toda ideia encontra um <em>traço</em> próprio.”
-          </h2>
           <!-- Traço da Juli: flor + lua em linha fina que se desenha com a rolagem -->
           <svg class="manifesto__art draw-on-scroll" viewBox="0 0 600 260" aria-hidden="true" focusable="false">
             <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -203,7 +205,7 @@
 
       <!-- ===================== 4. SOBRE ===================== -->
       <section class="about sec--vinho" id="sobre" aria-labelledby="sobre-title">
-        <div class="torn" aria-hidden="true"></div>
+        <div class="torn torn--desce" aria-hidden="true"></div>
         <div class="container">
           <div class="sec-head sec-head--light">
             <p class="eyebrow">Sobre</p>
@@ -237,10 +239,10 @@
                 <p class="about__sign" id="sobre-sign"></p>
               </div>
 
-              <!-- etiqueta-chaveiro pendurada -->
-              <div class="keytag keytag--about" aria-hidden="true">
-                <span class="keytag__ring"></span>
-                <span class="keytag__body"><span>Arte autoral, feita com você</span></span>
+              <!-- etiqueta de papel kraft pendurada -->
+              <div class="tag tag--kraft tag--about" aria-hidden="true">
+                <img src="img/elementos/etiqueta-kraft.webp" alt="" width="460" height="431" loading="lazy" decoding="async">
+                <span class="tag__text">arte autoral,<br>feita com você</span>
               </div>
             </div>
           </div>
@@ -260,8 +262,8 @@
 
           <!-- Do rabisco ao desenho final (3 fotos presas) -->
           <div class="process__journey" data-stagger>
-            <figure class="pinned pinned--pin journey__item">
-              <span class="pin" aria-hidden="true"></span>
+            <figure class="pinned journey__item">
+              <span class="clip clip--preto" aria-hidden="true"></span>
               <div class="media" style="--ratio: 4 / 5">
                 <img src="img/processo-01.jpg" alt="Rabisco inicial da ideia da cliente" loading="lazy" decoding="async" width="800" height="1000"
                      onerror="this.parentNode.classList.add('is-missing')">
@@ -269,8 +271,8 @@
               </div>
               <figcaption>a ideia</figcaption>
             </figure>
-            <figure class="pinned pinned--pin journey__item">
-              <span class="pin" aria-hidden="true"></span>
+            <figure class="pinned journey__item">
+              <span class="clip clip--preto" aria-hidden="true"></span>
               <div class="media" style="--ratio: 4 / 5">
                 <img src="img/processo-02.jpg" alt="Esboço do desenho em andamento" loading="lazy" decoding="async" width="800" height="1000"
                      onerror="this.parentNode.classList.add('is-missing')">
@@ -278,8 +280,8 @@
               </div>
               <figcaption>o esboço</figcaption>
             </figure>
-            <figure class="pinned pinned--pin journey__item">
-              <span class="pin" aria-hidden="true"></span>
+            <figure class="pinned journey__item">
+              <span class="clip clip--preto" aria-hidden="true"></span>
               <div class="media" style="--ratio: 4 / 5">
                 <img src="img/processo-03.jpg" alt="Desenho final pronto para tatuar" loading="lazy" decoding="async" width="800" height="1000"
                      onerror="this.parentNode.classList.add('is-missing')">
@@ -300,7 +302,7 @@
 
       <!-- ===================== 6. ESTILOS ===================== -->
       <section class="styles sec--preto" id="estilos" aria-labelledby="estilos-title">
-        <div class="torn" aria-hidden="true"></div>
+        <div class="torn torn--desce" aria-hidden="true"></div>
         <div class="container">
           <div class="sec-head sec-head--light">
             <p class="eyebrow">Estilos</p>
@@ -316,6 +318,7 @@
 
       <!-- ===================== 7. PORTFÓLIO ===================== -->
       <section class="portfolio texture-paper" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="torn" aria-hidden="true"></div>
         <div class="container">
           <div class="sec-head">
             <p class="eyebrow">Portfólio</p>
@@ -343,6 +346,7 @@
             <p class="eyebrow">Flashes</p>
           </div>
           <div class="flashes__head paper-card reveal">
+            <img class="laco" src="img/elementos/laco.webp" alt="" width="280" height="255" loading="lazy" decoding="async">
             <h2 class="title-xl" id="flashes-title">Flashes <br>disponíveis</h2>
             <p>Flashes são desenhos autorais prontos, tatuados uma vez só. Gostou de um? Ele pode ser seu.</p>
           </div>
@@ -387,7 +391,7 @@
 
       <!-- ===================== 11. DEPOIMENTOS ===================== -->
       <section class="testimonials sec--vinho" id="depoimentos" aria-labelledby="depo-title">
-        <div class="torn" aria-hidden="true"></div>
+        <div class="torn torn--desce" aria-hidden="true"></div>
         <div class="container">
           <div class="sec-head sec-head--light">
             <p class="eyebrow">Quem já tatuou</p>
@@ -494,9 +498,9 @@
         <div class="faq__stripes stripes" aria-hidden="true"></div>
         <div class="container faq__inner">
           <div class="faq__note-wrap reveal">
-            <div class="faq__poly" aria-hidden="true"></div>
             <div class="faq__note">
-              <span class="clip clip--big" aria-hidden="true"></span>
+              <!-- bloco de papel kraft com prendedor (foto recortada) -->
+              <img src="img/elementos/bloco-kraft.webp" alt="" width="734" height="845" loading="lazy" decoding="async">
               <h2 class="faq__title" id="faq-title">Perguntas <br>frequentes</h2>
             </div>
           </div>
@@ -509,6 +513,7 @@
 
       <!-- ===================== 15. CTA FINAL ===================== -->
       <section class="final sec--preto" id="vamos" aria-labelledby="final-title">
+        <div class="torn torn--desce" aria-hidden="true"></div>
         <svg class="final__ink" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <defs>
             <filter id="ink-rough" x="-20%" y="-20%" width="140%" height="140%">
@@ -570,8 +575,10 @@
               </a>
             </div>
           </div>
-          <!-- Cartão ilustrado (no lugar do mapa: o endereço exato não fica no site) -->
+          <!-- Papel preto rasgado com prendedor (no lugar do mapa: o endereço exato não fica no site) -->
           <div class="loc-card reveal">
+            <img src="img/elementos/papel-preto.webp" alt="" width="473" height="752" loading="lazy" decoding="async">
+            <div class="loc-card__body">
             <svg class="loc-card__art draw-on-scroll" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
               <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
                 <path pathLength="1" d="M128 26 A 84 84 0 1 0 194 150 A 70 70 0 1 1 128 26 Z"/>
@@ -587,6 +594,7 @@
             <p class="loc-card__kicker">com hora marcada</p>
             <p class="loc-card__title">Estúdio <em>privativo</em></p>
             <p class="loc-card__city" id="loc-card-city">em Presidente Prudente – SP</p>
+            </div>
           </div>
         </div>
       </section>
