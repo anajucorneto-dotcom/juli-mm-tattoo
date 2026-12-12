@@ -65,8 +65,9 @@
   --uva:    #45304f;  /* fundo/acentos secundários */
   --preto:  #000000;
   --areia:  #d7b694;  /* dourado, detalhes, linhas */
-  --ceu:    #bad2e7;  /* azul claro, listras e etiquetas */
-  --noite:  #202d45;  /* azul escuro, contraste pontual */
+  --chumbo: #3d3c40;  /* cinza chumbo: listras, abas, botões do FAQ */
+  --grafite: #232225; /* quase preto, contraste pontual */
+  --chumbo-claro: #5b5a5f; /* chumbo mais claro, para hovers e fundos das pastas */
   --papel:  #e5decc;  /* fundo claro "papel", texto sobre escuro */
 
   /* Tons de apoio (derivados da paleta) */
@@ -257,11 +258,11 @@ section { position: relative; }
   color: var(--cacau);
 }
 
-/* Listras verticais céu/papel (ecoam a persiana e o ripado) */
+/* Listras verticais chumbo/papel (ecoam a persiana e o ripado) */
 .stripes {
   --sec-bg: var(--papel);
   background-color: var(--papel);
-  background-image: repeating-linear-gradient(90deg, var(--ceu) 0 30px, var(--papel) 30px 60px);
+  background-image: repeating-linear-gradient(90deg, var(--chumbo) 0 30px, var(--papel) 30px 60px);
 }
 
 /* Borda de papel rasgado (contorno tirado da foto do papel rasgado).
@@ -1231,7 +1232,7 @@ section { position: relative; }
   filter: drop-shadow(0 10px 14px rgba(52, 22, 29, .18));
 }
 .tab:nth-child(3n+1) { --pasta-frente: #6b1250;      --pasta-fundo: var(--vinho); }
-.tab:nth-child(3n+2) { --pasta-frente: var(--ceu);   --pasta-fundo: #8fb0cf; --pasta-texto: var(--cacau); }
+.tab:nth-child(3n+2) { --pasta-frente: var(--chumbo); --pasta-fundo: var(--grafite); }
 .tab:nth-child(3n)   { --pasta-frente: var(--ameixa); --pasta-fundo: #6a2a50; }
 
 /* fundo da pasta */
@@ -1556,7 +1557,7 @@ section { position: relative; }
   padding: 10px 10px 14px;
   border-radius: 24px;
   background: var(--papel-claro);
-  box-shadow: 0 24px 40px -26px rgba(32,45,69,.75);
+  box-shadow: 0 24px 40px -26px rgba(20,19,22,.75);
 }
 .flash-card .media { --media-radius: 16px; background: var(--papel); }
 .flash-card__name {
@@ -1613,7 +1614,7 @@ section { position: relative; }
 }
 .flashes__back svg { width: 1.1em; height: 1.1em; transform: rotate(180deg); }
 .flashes__back:hover { background: var(--vinho); color: var(--papel); }
-.flashes--page .flashes__head .flashes__count { justify-self: start; background: var(--ceu); }
+.flashes--page .flashes__head .flashes__count { justify-self: start; background: var(--chumbo); color: var(--papel); }
 .flash-how {
   display: grid;
   gap: 22px;
@@ -1695,7 +1696,7 @@ section { position: relative; }
 }
 .value:hover .value__stamp { transform: rotate(0) scale(1.03); }
 .value:nth-child(4n+2) .value__stamp { --stamp-bg: var(--ameixa); --tx-pos: -140px -380px; }
-.value:nth-child(4n+3) .value__stamp { --stamp-bg: var(--noite); --tx-pos: -60px -760px; }
+.value:nth-child(4n+3) .value__stamp { --stamp-bg: var(--grafite); --tx-pos: -60px -760px; }
 .value:nth-child(4n+4) .value__stamp { --stamp-bg: var(--uva); --tx-pos: -230px -180px; }
 .value__inner {
   height: 100%;
@@ -1847,7 +1848,7 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
   background: #fbf8f1;
   transition: background .25s, border-color .25s;
 }
-.radio:has(input:checked) { background: var(--ceu); border-color: var(--cacau); }
+.radio:has(input:checked) { background: var(--chumbo); border-color: var(--grafite); color: var(--papel); }
 .field.has-error .radio { border-color: var(--vinho); border-width: 2.5px; }
 .radio input, .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--vinho); flex: none; }
 .check { font-weight: 700; min-height: 44px; }
@@ -1934,15 +1935,15 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
   min-height: 60px;
   padding: 12px 12px 12px 24px;
   border-radius: 999px;
-  background: var(--ceu);
-  color: var(--cacau);
+  background: var(--chumbo);
+  color: var(--papel);
   text-align: left;
   font-weight: 700;
   font-size: clamp(1rem, 1.5vw, 1.1rem);
   line-height: 1.3;
   transition: background .3s;
 }
-.acc__btn:hover { background: #a9c6df; }
+.acc__btn:hover { background: var(--grafite); }
 .acc__btn[aria-expanded="true"] { background: var(--vinho); color: var(--papel); }
 .acc__btn[aria-expanded="true"] .circle-arrow { transform: rotate(180deg); }
 .acc__panel { padding: 0 8px; }
