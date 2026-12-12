@@ -2077,7 +2077,8 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
 }
 .logo--footer { margin: 0; }
 .logo--footer .logo__text { font-size: clamp(2rem, 5vw, 3rem); }
-.logo--footer .logo__img { height: 56px; }
+/* logo da Juli (flor + coração + nome) no rodapé */
+.logo--footer .logo__img { height: auto; width: clamp(190px, 24vw, 260px); }
 .footer__sign { font-size: 1.05rem; }
 .footer__social { display: flex; gap: 12px; margin: 6px 0; }
 .footer__city { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }

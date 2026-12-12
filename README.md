@@ -17,7 +17,7 @@ Feito em HTML, CSS e JavaScript puros: não tem framework nem etapa de build. D�
 /referencias/      → imagens de referência visual (não aparecem no site)
 /favicon.ico, favicon-32.png → ícone da aba (feito com a logo da Juli)
 /apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest → ícone ao salvar o site na tela do celular
-/img/logo/         → logo original da Juli (versões preta e branca, fundo transparente)
+/img/logo/         → logo da Juli: originais (preta e branca, fundo transparente) e a versão do rodapé (logo-juli-rodape.webp)
 ```
 
 ---
