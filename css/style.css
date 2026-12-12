@@ -949,16 +949,18 @@ section { position: relative; }
   to   { opacity: 1; transform: none; }
 }
 
-/* Foto da Juli + polígono */
+/* Foto da Juli + polígono
+   O texto nunca fica em cima da imagem: no celular/tablet a foto vem
+   abaixo do título; no desktop título e foto ficam em colunas separadas. */
 .hero__visual {
   position: relative;
   width: min(66%, 320px);
-  margin: -12% 4% 0 auto;
+  margin: 28px 4% 0 auto;
 }
 .hero__poly {
   position: absolute;
   z-index: 0;
-  inset: 26% -30% -10% -26%;
+  inset: 26% -22% -10% -18%;
   background: var(--tx-amassado) center / 600px auto, var(--vinho);
   background-blend-mode: overlay, normal;
   clip-path: polygon(12% 8%, 100% 0, 92% 100%, 0 86%);
@@ -974,27 +976,39 @@ section { position: relative; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 @media (min-width: 600px) {
-  .hero__visual { width: min(56%, 380px); margin-top: -22%; }
+  .hero__visual { width: min(56%, 380px); margin-top: 36px; }
 }
 
 @media (min-width: 1024px) {
   .hero { min-height: min(100vh, 980px); }
-  .hero__title { font-size: clamp(6.5rem, 11.8vw, 13rem); width: 80%; }
-  .hero__visual {
-    position: absolute;
-    top: 7%;
-    right: 9%;
-    width: 35%;
-    max-width: 460px;
-    margin: 0;
+  .hero__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 37%);
+    grid-template-rows: auto auto;
+    column-gap: clamp(64px, 7vw, 120px);
+    align-items: center;
   }
-  .hero__poly { inset: 30% -24% -8% -30%; }
+  .hero__title {
+    grid-column: 1;
+    grid-row: 1;
+    /* a linha mais larga ("autoral,") mede ~3.15em: cabe na coluna da esquerda */
+    font-size: clamp(6rem, 10.6vw, 11.5rem);
+  }
+  .hero__visual {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 0 0 auto;
+  }
+  .hero__poly { inset: 30% -14% -8% -10%; }
   .hero__bottom {
+    grid-column: 1;
+    grid-row: 2;
     display: flex;
     align-items: flex-end;
     gap: 32px;
     margin-top: 36px;
-    max-width: 64%;
   }
 
   .hero__ctas { margin-top: 0; }
