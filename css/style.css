@@ -415,14 +415,17 @@ section { position: relative; }
   line-height: 1.05;
 }
 /* etiqueta de papel kraft (barbante no canto de cima) */
-.tag--kraft { width: 200px; transform-origin: 6% 2%; }
+/* --w = largura da etiqueta; o texto acompanha o tamanho dela.
+   O texto fica no meio do papel (depois do ilhós), no mesmo ângulo da etiqueta. */
+.tag--kraft { --w: 200px; width: var(--w); transform-origin: 6% 2%; }
 .tag--kraft .tag__text {
-  left: 67%; top: 70%;
-  width: 52%;
-  transform: translate(-50%, -50%) rotate(29deg);
+  left: 69%; top: 71%;
+  width: 40%;
+  transform: translate(-50%, -50%) rotate(26.6deg);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 14px;
+  font-size: calc(var(--w) * .058);
+  line-height: 1.12;
   color: var(--cacau);
   white-space: nowrap;
 }
@@ -1172,7 +1175,7 @@ section { position: relative; }
   line-height: 1;
 }
 .about__sign::before { content: "— "; }
-.tag--about { top: -46px; right: -6px; width: 170px; --rot: -4deg; }
+.tag--about { top: -46px; right: -6px; --w: 170px; --rot: -4deg; }
 
 @media (min-width: 900px) {
   .notebook { margin-left: 22px; }
@@ -1193,8 +1196,7 @@ section { position: relative; }
       linear-gradient(90deg, transparent 52px, rgba(143,63,109,.35) 52px 53px, transparent 53px),
       repeating-linear-gradient(180deg, transparent 0 33px, rgba(78,5,53,.11) 33px 34px);
   }
-  .tag--about { top: -64px; right: -34px; width: 220px; }
-  .tag--about .tag__text { font-size: 17px; }
+  .tag--about { top: -64px; right: -34px; --w: 230px; }
   .notebook__text { padding-right: 20px; }
 }
 
