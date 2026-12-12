@@ -43,7 +43,7 @@ Dicas:
 
 Abra `js/config.js` num editor de texto (no próprio GitHub: clique no arquivo → ícone de lápis ✏️). Tudo está comentado em português. Lá você muda:
 
-- WhatsApp, Instagram, endereço, horários, e links do Google Maps
+- WhatsApp, Instagram, cidade/bairro e horários
 - as **mensagens automáticas** de cada botão do WhatsApp (cada botão tem a sua, pra você saber de onde a pessoa veio)
 - estilos, portfólio, flashes, texto do "Sobre", processo, biossegurança, valores, depoimentos, cuidados e FAQ
 - as opções do formulário de pré-orçamento
@@ -54,11 +54,10 @@ Regras para não quebrar nada:
 3. Procure por `[PREENCHER]` e `[CONFIRMAR]` para achar o que ainda falta.
 4. Depois de salvar, abra o site e confira. Se a página aparecer vazia, provavelmente faltou uma vírgula ou uma aspa. Desfaça a última mudança e tente de novo.
 
-### Mapa do Google
-1. Abra o estúdio no Google Maps → **Compartilhar** → **Incorporar um mapa**.
-2. Copie só o endereço que está dentro de `src="..."`.
-3. Cole em `mapsEmbedUrl` no `config.js`.
-4. Para o botão "Como chegar", use **Compartilhar → Copiar link** e cole em `mapsLink`.
+### Localização (sem endereço exato)
+O site mostra só a cidade, e o bairro se você preencher `bairro` em `localizacao` no `config.js`. No lugar do mapa fica um cartão ilustrado. O botão **"Pedir a localização"** abre o WhatsApp com uma mensagem pronta, e a Juli manda o endereço quando confirmar o horário.
+
+Se o estúdio tiver perfil no Google Meu Negócio, configure lá como **"área de atendimento"** para o endereço também não aparecer na busca do Google.
 
 ## 3. Como adicionar uma tattoo no portfólio
 

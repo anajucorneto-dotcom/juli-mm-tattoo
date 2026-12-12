@@ -16,7 +16,7 @@
    09. Depoimentos (carrossel arrastável)
    10. Formulário de pré-orçamento → WhatsApp
    11. FAQ (acordeão)
-   12. Contato, mapa e rodapé
+   12. Contato, localização e rodapé
    13. Dados estruturados (SEO local)
    14. Header, menu mobile e botão flutuante
    15. Entradas ao rolar, parallax e SVG que se desenha
@@ -622,17 +622,15 @@
   }
 
   /* =======================================================================
-     12. CONTATO, MAPA E RODAPÉ
+     12. CONTATO, LOCALIZAÇÃO E RODAPÉ
      ======================================================================= */
-  function addressText() {
-    const e = C.contato.endereco;
-    const parts = [e.rua, e.complemento, e.bairro].filter((p) => p && p.trim());
-    return `${parts.join(', ')} — ${e.cidade}/${e.estado}${e.cep ? ', ' + e.cep : ''}`;
-  }
-
   function initContact() {
-    const addr = $('#contact-address');
-    if (addr) addr.textContent = addressText();
+    // Só cidade (e bairro, se preenchido). O endereço exato vai pelo WhatsApp.
+    const L = C.contato.localizacao;
+    const place = (filled(L.bairro) ? L.bairro + ', ' : '') + `${L.cidade} – ${L.estado}`;
+    const p = $('#contact-place'); if (p) p.textContent = place;
+    const n = $('#contact-note');  if (n) n.textContent = L.texto;
+    const cardCity = $('#loc-card-city'); if (cardCity) cardCity.textContent = `em ${place}`;
 
     const hours = $('#contact-hours');
     if (hours) {
@@ -643,25 +641,6 @@
     const wa = $('#contact-wa'); if (wa) wa.textContent = C.contato.whatsappExibicao;
     const ig = $('#contact-ig'); if (ig) ig.textContent = C.contato.instagramUsuario;
 
-    const search = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.marca.nome + ' ' + C.marca.cidade + ' ' + C.marca.estado)}`;
-    const maps = $('#maps-link');
-    if (maps) maps.href = filled(C.contato.mapsLink) ? C.contato.mapsLink : search;
-
-    const map = $('#contact-map');
-    if (map) {
-      if (filled(C.contato.mapsEmbedUrl)) {
-        map.innerHTML = `<iframe src="${esc(C.contato.mapsEmbedUrl)}" title="Mapa com a localização do estúdio Juli MM Tattoo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
-      } else {
-        map.innerHTML = `
-          <div class="map-ph">
-            <div>
-              ${icon('pin', 'map-ph__pin')}
-              <span class="ph__label">MAPA DO GOOGLE — aparece quando o endereço for preenchido no config.js (mapsEmbedUrl)</span>
-            </div>
-          </div>`;
-      }
-    }
-
     const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
   }
 
@@ -669,10 +648,9 @@
      13. DADOS ESTRUTURADOS (JSON-LD) — SEO LOCAL
      ======================================================================= */
   function initSchema() {
-    const e = C.contato.endereco;
-    const address = { '@type': 'PostalAddress', addressLocality: e.cidade, addressRegion: e.estado, addressCountry: 'BR' };
-    if (filled(e.rua)) address.streetAddress = [e.rua, e.complemento].filter(filled).join(', ');
-    if (filled(e.cep)) address.postalCode = e.cep;
+    // Sem rua nem CEP: só cidade e estado (o endereço exato não é público)
+    const L = C.contato.localizacao;
+    const address = { '@type': 'PostalAddress', addressLocality: L.cidade, addressRegion: L.estado, addressCountry: 'BR' };
 
     const data = {
       '@context': 'https://schema.org',
@@ -689,7 +667,6 @@
     };
     const hours = (C.contato.horariosGoogle || []).filter(filled);
     if (hours.length) data.openingHours = hours;
-    if (filled(C.contato.mapsLink)) data.hasMap = C.contato.mapsLink;
 
     const s = document.createElement('script');
     s.type = 'application/ld+json';

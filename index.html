@@ -547,7 +547,7 @@
             <ul class="contact__list reveal">
               <li>
                 <svg aria-hidden="true"><use href="#i-pin"/></svg>
-                <div><strong>Endereço</strong><span id="contact-address"></span></div>
+                <div><strong>Onde fica</strong><span id="contact-place"></span><small class="contact__note" id="contact-note"></small></div>
               </li>
               <li>
                 <svg aria-hidden="true"><use href="#i-clock"/></svg>
@@ -563,13 +563,31 @@
               </li>
             </ul>
             <div class="contact__ctas reveal">
-              <a class="btn btn--light" id="maps-link" href="#" target="_blank" rel="noopener">
-                <span class="btn__label">Como chegar</span>
+              <a class="btn btn--light" data-wa="localizacao" href="https://wa.me/5518996771090" target="_blank" rel="noopener">
+                <svg class="btn__icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                <span class="btn__label">Pedir a localização</span>
                 <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
             </div>
           </div>
-          <div class="contact__map reveal" id="contact-map"></div>
+          <!-- Cartão ilustrado (no lugar do mapa: o endereço exato não fica no site) -->
+          <div class="loc-card reveal">
+            <svg class="loc-card__art draw-on-scroll" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M128 26 A 84 84 0 1 0 194 150 A 70 70 0 1 1 128 26 Z"/>
+                <path pathLength="1" d="M60 178 C 76 160, 92 150, 112 146"/>
+                <path pathLength="1" d="M112 146 C 104 134, 108 120, 120 118 C 130 117, 134 130, 124 138 C 120 142, 116 144, 112 146 Z"/>
+                <path pathLength="1" d="M112 146 C 124 140, 138 142, 142 152 C 144 162, 130 164, 122 158 C 118 154, 115 150, 112 146 Z"/>
+                <path pathLength="1" d="M84 160 C 78 150, 82 142, 90 142 C 94 148, 90 156, 84 160 Z"/>
+                <path pathLength="1" d="M176 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+                <path pathLength="1" d="M38 64 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z"/>
+                <path pathLength="1" d="M190 106 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z"/>
+              </g>
+            </svg>
+            <p class="loc-card__kicker">com hora marcada</p>
+            <p class="loc-card__title">Estúdio <em>privativo</em></p>
+            <p class="loc-card__city" id="loc-card-city">em Presidente Prudente – SP</p>
+          </div>
         </div>
       </section>
     </main>

@@ -42,13 +42,13 @@ window.SITE_CONFIG = {
     instagramUsuario: '@julimmtattoo',
     instagramUrl: 'https://www.instagram.com/julimmtattoo/',
 
-    endereco: {
-      rua: '[PREENCHER — rua e número]',
-      complemento: '',                       // ex.: 'Sala 2' (opcional)
-      bairro: '[PREENCHER — bairro]',
+    // LOCALIZAÇÃO — o endereço exato NÃO aparece no site.
+    // A Juli manda a localização pelo WhatsApp quando confirmar o horário.
+    localizacao: {
       cidade: 'Presidente Prudente',
       estado: 'SP',
-      cep: '[PREENCHER — CEP]'
+      bairro: '',  // opcional, ex.: 'Zona Sul'. Vazio = não aparece no site.
+      texto: 'Atendimento só com hora marcada. O endereço exato eu te mando pelo WhatsApp quando a gente confirmar seu horário.'
     },
 
     // Como os horários aparecem na página (pode ter quantas linhas quiser).
@@ -64,15 +64,7 @@ window.SITE_CONFIG = {
     // Mo Tu We Th Fr Sa Su = seg ter qua qui sex sáb dom
     horariosGoogle: [
       // '[PREENCHER]'
-    ],
-
-    // Link "Como chegar": abra o estúdio no Google Maps > Compartilhar > Copiar link.
-    mapsLink: '[PREENCHER — link do Google Maps]',
-
-    // Mapa incorporado: Google Maps > Compartilhar > Incorporar um mapa >
-    // copie SÓ o endereço que fica dentro de src="..." e cole aqui.
-    // Enquanto estiver vazio, aparece um placeholder estilizado.
-    mapsEmbedUrl: ''
+    ]
   },
 
   /* -----------------------------------------------------------------------
@@ -91,6 +83,7 @@ window.SITE_CONFIG = {
     formulario: 'Oi Juli! 🖤 Vim pelo site.',
     ctaFinal:   'Oi Juli! Vim pelo site e quero criar a minha tattoo com você 🌙',
     contato:    'Oi Juli! Vim pelo site e queria tirar uma dúvida 🖤',
+    localizacao: 'Oi Juli! Vim pelo site e queria saber onde fica o estúdio 🖤',
     flutuante:  'Oi Juli! Vim pelo site 🖤',
     faq:        'Oi Juli! Li as perguntas frequentes do site e fiquei com uma dúvida 🖤',
     cuidados:   'Oi Juli! Tô cuidando da minha tattoo e queria tirar uma dúvida 🩹'
