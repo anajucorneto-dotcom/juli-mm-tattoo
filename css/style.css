@@ -220,17 +220,25 @@ section { position: relative; }
    nas seções pretas entra a foto do papel amassado preto */
 .sec--vinho, .sec--cacau, .sec--uva, .tx-amassado {
   --sec-tex: var(--tx-amassado);
-  --sec-tex-size: cover;
+  --sec-tex-size: 600px auto;
   --sec-tex-blend: overlay;
 }
 .sec--preto, .tx-preto {
   --sec-tex: var(--tx-preto);
-  --sec-tex-size: cover;
+  --sec-tex-size: 640px auto;
   --sec-tex-blend: normal;
 }
 .sec--vinho, .sec--cacau, .sec--uva, .sec--preto, .texture-paper, .tx-amassado, .tx-preto {
   background: var(--sec-tex) 50% 0 / var(--sec-tex-size), var(--sec-bg);
   background-blend-mode: var(--sec-tex-blend), normal;
+}
+/* nas seções escuras, o grão do papel por cima dá detalhe fino e nítido ao amassado */
+.sec--vinho, .sec--cacau, .sec--uva, .sec--preto, .tx-amassado, .tx-preto {
+  background:
+    var(--tx-grao) 0 0 / 710px auto,
+    var(--sec-tex) 50% 0 / var(--sec-tex-size),
+    var(--sec-bg);
+  background-blend-mode: soft-light, var(--sec-tex-blend), normal;
 }
 .tx-amassado { --sec-bg: var(--vinho); }
 .tx-preto { --sec-bg: #111; }
@@ -501,7 +509,7 @@ section { position: relative; }
   text-align: center;
   border: 2px dashed rgba(215,182,148,.7);
   border-radius: inherit;
-  background: var(--tx-amassado) center / 700px auto, var(--vinho);
+  background: var(--tx-amassado) center / 600px auto, var(--vinho);
   background-blend-mode: overlay, normal;
 }
 .media .ph::before {
@@ -951,7 +959,7 @@ section { position: relative; }
   position: absolute;
   z-index: 0;
   inset: 26% -30% -10% -26%;
-  background: var(--tx-amassado) center / 900px auto, var(--vinho);
+  background: var(--tx-amassado) center / 600px auto, var(--vinho);
   background-blend-mode: overlay, normal;
   clip-path: polygon(12% 8%, 100% 0, 92% 100%, 0 86%);
 }
@@ -998,7 +1006,7 @@ section { position: relative; }
    ========================================================================= */
 .marquee {
   overflow: hidden;
-  background: var(--tx-preto) 50% 40% / cover, #111;
+  background: var(--tx-preto) 50% 40% / 640px auto, #111;
   color: var(--papel);
   padding: 18px 0 16px;
   border-block: 1px solid rgba(215,182,148,.25);
@@ -1035,7 +1043,7 @@ section { position: relative; }
   position: relative;
   aspect-ratio: 1 / 1;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1040px;
   overflow: hidden;
   -webkit-mask:
     linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent),
@@ -1540,7 +1548,7 @@ section { position: relative; }
 .value:nth-child(4n+4) .value__stamp { --stamp-bg: var(--uva); }
 .value__inner {
   height: 100%;
-  background: var(--tx-amassado) center / 700px auto, var(--stamp-bg);
+  background: var(--tx-amassado) center / 600px auto, var(--stamp-bg);
   background-blend-mode: overlay, normal;
   color: var(--stamp-fg);
 }
@@ -1905,7 +1913,7 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
 /* =========================================================================
    26. FOOTER
    ========================================================================= */
-.footer { background: var(--tx-amassado) 50% 100% / cover, var(--vinho); background-blend-mode: overlay, normal; padding: 0 12px 12px; }
+.footer { background: var(--tx-amassado) 50% 100% / 600px auto, var(--vinho); background-blend-mode: overlay, normal; padding: 0 12px 12px; }
 @media (min-width: 768px) { .footer { padding: 0 20px 20px; } }
 .footer__card {
   display: grid;

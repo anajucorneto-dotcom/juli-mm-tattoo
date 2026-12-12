@@ -62,6 +62,8 @@ Os elementos gráficos do site saem das fotos de identidade visual. Elas já for
 | Bloco kraft com prendedor | `img/elementos/bloco-kraft.webp` | título do FAQ |
 | Papel preto rasgado | `img/elementos/papel-preto.webp` | cartão "Estúdio privativo" (Contato) |
 
+> **Qualidade:** as texturas de papel amassado são ladrilhos sem emenda que se repetem no tamanho natural, sem ampliar. Se conseguir versões maiores das fotos (2000 px ou mais), dá para gerar ladrilhos mais nítidos com o mesmo nome de arquivo.
+>
 > As cores do papel amassado acompanham a paleta: o relevo da foto é aplicado por cima da cor de cada seção, então trocar `--vinho`, `--uva` ou `--cacau` no `style.css` muda o papel junto.
 
 ## 2. Como editar o `config.js`
