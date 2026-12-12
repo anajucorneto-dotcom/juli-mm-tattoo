@@ -31,7 +31,7 @@ Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, 
 | Topo (hero): Juli recortada, **sem fundo** (PNG ou WebP transparente) | `img/juli-hero.webp` | 4:5 |
 | Sobre: retrato da Juli | `img/juli-sobre.jpg` | 3:4 |
 | Sobre: foto secundária (presa com o botão) | `img/juli-desenhando.jpg` | 1:1 |
-| Processo: rabisco → esboço → desenho final | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
+| Processo: a ideia → a arte → a tattoo | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
 | Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 16:10 |
 | Portfólio: 8 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-08.jpg` | 4:5 |
 | Flashes: 6 desenhos | `img/flashes/flash-01.jpg` … `flash-06.jpg` | 1:1 |
