@@ -112,20 +112,19 @@ window.SITE_CONFIG = {
      linha abaixo, trocando arquivo, título, estilo (o id de um estilo acima)
      e o alt (descrição da foto para leitores de tela e para o Google).
      Os títulos abaixo são EXEMPLOS: troque pelos reais quando subir as fotos.
+     São 8 exemplos (2 fileiras de 4 no computador). Para manter o visual
+     equilibrado, use 8 (ou múltiplos de 4). Deixe pelo menos uma tattoo de
+     cada estilo, senão o filtro daquele estilo some.
      ----------------------------------------------------------------------- */
   portfolio: [
     { arquivo: 'img/portfolio/tattoo-01.jpg', titulo: 'Floral no antebraço',        estilo: 'floral',    alt: 'Tatuagem floral em traço fino no antebraço' },
     { arquivo: 'img/portfolio/tattoo-02.jpg', titulo: 'Lua e estrelas na nuca',     estilo: 'fineline',  alt: 'Tatuagem fineline de lua crescente com estrelas na nuca' },
     { arquivo: 'img/portfolio/tattoo-03.jpg', titulo: 'Caveira com rosas',          estilo: 'dark',      alt: 'Tatuagem de caveira cercada de rosas' },
-    { arquivo: 'img/portfolio/tattoo-04.jpg', titulo: 'Ornamental nas costas',      estilo: 'floral',    alt: 'Tatuagem ornamental simétrica nas costas' },
-    { arquivo: 'img/portfolio/tattoo-05.jpg', titulo: 'Personagem de anime',        estilo: 'geek',      alt: 'Tatuagem de personagem de anime no braço' },
-    { arquivo: 'img/portfolio/tattoo-06.jpg', titulo: 'Faixa blackwork',            estilo: 'blackwork', alt: 'Tatuagem blackwork em faixa ao redor do braço' },
-    { arquivo: 'img/portfolio/tattoo-07.jpg', titulo: 'Gatinho na costela',         estilo: 'fineline',  alt: 'Tatuagem fineline de gato na costela' },
-    { arquivo: 'img/portfolio/tattoo-08.jpg', titulo: 'Morcego e lua',              estilo: 'dark',      alt: 'Tatuagem de morcego com lua cheia' },
-    { arquivo: 'img/portfolio/tattoo-09.jpg', titulo: 'Flash de cogumelos',         estilo: 'flash',     alt: 'Tatuagem flash de cogumelos com estrelas' },
-    { arquivo: 'img/portfolio/tattoo-10.jpg', titulo: 'Sakura e katana',            estilo: 'geek',      alt: 'Tatuagem de katana com flores de cerejeira' },
-    { arquivo: 'img/portfolio/tattoo-11.jpg', titulo: 'Mandala no ombro',           estilo: 'blackwork', alt: 'Tatuagem de mandala em preto no ombro' },
-    { arquivo: 'img/portfolio/tattoo-12.jpg', titulo: 'Raminho na clavícula',       estilo: 'floral',    alt: 'Tatuagem delicada de ramo de flores na clavícula' }
+    { arquivo: 'img/portfolio/tattoo-04.jpg', titulo: 'Personagem de anime',        estilo: 'geek',      alt: 'Tatuagem de personagem de anime no braço' },
+    { arquivo: 'img/portfolio/tattoo-05.jpg', titulo: 'Faixa blackwork',            estilo: 'blackwork', alt: 'Tatuagem blackwork em faixa ao redor do braço' },
+    { arquivo: 'img/portfolio/tattoo-06.jpg', titulo: 'Gatinho na costela',         estilo: 'fineline',  alt: 'Tatuagem fineline de gato na costela' },
+    { arquivo: 'img/portfolio/tattoo-07.jpg', titulo: 'Morcego e lua',              estilo: 'dark',      alt: 'Tatuagem de morcego com lua cheia' },
+    { arquivo: 'img/portfolio/tattoo-08.jpg', titulo: 'Flash de cogumelos',         estilo: 'flash',     alt: 'Tatuagem flash de cogumelos com estrelas' }
   ],
 
   /* -----------------------------------------------------------------------
