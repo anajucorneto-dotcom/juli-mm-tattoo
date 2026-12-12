@@ -643,7 +643,7 @@
     const hours = $('#contact-hours');
     if (hours) {
       hours.innerHTML = C.contato.horarios
-        .map((h) => `<span class="contact__hours-line">${esc(h.dias)}: ${esc(h.horas)}</span>`).join('');
+        .map((h) => `<span class="contact__hours-line">${esc(h.dias)}${filled(h.horas) ? ': ' + esc(h.horas) : ''}</span>`).join('');
     }
 
     const wa = $('#contact-wa'); if (wa) wa.textContent = C.contato.whatsappExibicao;

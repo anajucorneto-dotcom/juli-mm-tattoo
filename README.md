@@ -73,7 +73,7 @@ Os elementos gráficos do site saem das fotos de identidade visual. Elas já for
 
 Abra `js/config.js` num editor de texto (no próprio GitHub: clique no arquivo → ícone de lápis ✏️). Tudo está comentado em português. Lá você muda:
 
-- WhatsApp, Instagram, cidade/bairro e horários
+- WhatsApp, Instagram, cidade/bairro e horários (hoje: "Horário combinado com você pelo WhatsApp")
 - as **mensagens automáticas** de cada botão do WhatsApp (cada botão tem a sua, pra você saber de onde a pessoa veio)
 - estilos, portfólio, flashes, texto do "Sobre", processo, biossegurança, valores, depoimentos, cuidados e FAQ
 - as opções do formulário de pré-orçamento

@@ -52,8 +52,10 @@ window.SITE_CONFIG = {
     },
 
     // Como os horários aparecem na página (pode ter quantas linhas quiser).
+    // Sem horário fixo: o atendimento é combinado com cada cliente.
+    // Se um dia quiser horário fixo, use linhas como as de exemplo abaixo.
     horarios: [
-      { dias: '[PREENCHER — dias de atendimento]', horas: '[PREENCHER — horários]' }
+      { dias: 'Horário combinado com você pelo WhatsApp', horas: '' }
       // { dias: 'Terça a sábado', horas: '10h às 19h' },
       // { dias: 'Domingo e segunda', horas: 'fechado' },
     ],
