@@ -1708,20 +1708,25 @@ section { position: relative; }
     var(--stamp-bg);
   background-blend-mode: soft-light, overlay, normal;
   color: var(--stamp-fg);
+  container-type: inline-size;   /* o título se ajusta à largura do selo */
 }
+/* conteúdo centralizado dentro da moldura pontilhada do selo */
 .value__content {
   display: grid;
   gap: 12px;
   height: 100%;
   min-height: 220px;
-  padding: 24px 20px;
+  padding: 24px 18px;
   border: 1.5px dashed rgba(229,222,204,.45);
   border-radius: 4px;
-  align-content: start;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
 }
 .value__icon { width: 26px; height: 26px; color: var(--areia); }
-.value__title { font-family: var(--font-impact); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1; text-transform: uppercase; }
-.value__text { font-size: 1rem; line-height: 1.5; }
+/* palavras longas (BIOSSEGURANÇA) encolhem para caber na moldura */
+.value__title { font-family: var(--font-impact); font-weight: 400; font-size: min(2.3rem, 12.4cqi); line-height: 1; text-transform: uppercase; max-width: 100%; }
+.value__text { font-size: 1rem; line-height: 1.5; max-width: 24ch; }
 
 
 /* =========================================================================
