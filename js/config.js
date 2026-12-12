@@ -171,15 +171,14 @@ window.SITE_CONFIG = {
   /* -----------------------------------------------------------------------
      BIOSSEGURANÇA
      [CONFIRMAR com a Juli] — itens e textos.
-     icone: 'luva' | 'brilho' | 'tinta' | 'coracao'
      ----------------------------------------------------------------------- */
   biosseguranca: {
     titulo: 'Cuidar da arte começa por cuidar de quem está na maca.',
     itens: [
-      { icone: 'luva',    titulo: 'Material descartável',         texto: 'Agulhas e materiais de uso único, abertos na sua frente.' },
-      { icone: 'brilho',  titulo: 'Esterilização e higiene',      texto: 'Ambiente higienizado e protegido antes de cada sessão.' },
-      { icone: 'tinta',   titulo: 'Tintas e produtos de qualidade', texto: 'Uso só produtos de procedência, feitos para a pele.' },
-      { icone: 'coracao', titulo: 'Orientação completa',          texto: 'Você sai sabendo exatamente como cuidar da sua tattoo.' }
+      { titulo: 'Material descartável',         texto: 'Agulhas e materiais de uso único, abertos na sua frente.' },
+      { titulo: 'Esterilização e higiene',      texto: 'Ambiente higienizado e protegido antes de cada sessão.' },
+      { titulo: 'Tintas e produtos de qualidade', texto: 'Uso só produtos de procedência, feitos para a pele.' },
+      { titulo: 'Orientação completa',          texto: 'Você sai sabendo exatamente como cuidar da sua tattoo.' }
     ]
   },
 

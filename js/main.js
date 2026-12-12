@@ -153,8 +153,7 @@
     if (!list) return;
     list.innerHTML = C.biosseguranca.itens.map((it) => `
       <li class="bio__item">
-        ${icon(it.icone, 'bio__icon')}
-        <div><h3>${esc(it.titulo)}</h3><p>${esc(it.texto)}</p></div>
+        <h3>${esc(it.titulo)}</h3><p>${esc(it.texto)}</p>
       </li>`).join('');
   }
 
