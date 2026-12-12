@@ -231,7 +231,7 @@ window.SITE_CONFIG = {
   faq: [
     {
       pergunta: 'Quanto custa uma tatuagem?',
-      resposta: 'Depende do tamanho, do local do corpo e da quantidade de detalhes. Cada desenho é único, então o orçamento é feito pelo WhatsApp depois que você me conta a ideia.'
+      resposta: 'Depende do tamanho, do local do corpo e da complexidade da arte. Cada desenho é único, então o orçamento é feito pelo WhatsApp depois que você me conta a ideia.'
     },
     {
       pergunta: 'Posso levar minha própria ideia ou referência?',
@@ -257,7 +257,7 @@ window.SITE_CONFIG = {
     },
     {
       pergunta: 'Como me preparar para a sessão?',
-      resposta: 'Durma bem, se alimente antes, beba bastante água, evite álcool no dia anterior e vá com uma roupa confortável que deixe o local da tattoo fácil de acessar.'
+      resposta: 'Durma bem, se alimente antes, beba bastante água, evite álcool no dia anterior e vá com uma roupa confortável que deixe o local da tattoo fácil de acessar. Se possível, hidrate a pele na área onde será a tattoo.'
     },
     {
       pergunta: 'Quanto tempo leva para cicatrizar?',
