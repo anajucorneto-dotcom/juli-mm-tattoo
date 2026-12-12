@@ -1583,6 +1583,8 @@ section { position: relative; }
   line-height: 1.15;
 }
 .flash-card .btn { margin-top: auto; width: 100%; font-size: 14px; padding-inline: .8em; }
+/* botão "Quero esse flash" em preto (hover em chumbo) */
+.flash-card .btn { --btn-bg: var(--preto); --btn-fill: var(--chumbo); }
 .flash-card .tag--vinho { top: -44px; right: 10px; --rot: -6deg; }
 .flash-card:nth-child(3n+2) .tag--vinho { --rot: 7deg; }
 .flash-card:nth-child(3n) .tag--vinho { --rot: -2deg; }
@@ -1629,6 +1631,8 @@ section { position: relative; }
 }
 .flashes__back svg { width: 1.1em; height: 1.1em; transform: rotate(180deg); }
 .flashes__back:hover { background: var(--vinho); color: var(--papel); }
+/* título "Todos os flashes disponíveis" em preto */
+.flashes--page #flashes-title { color: var(--preto); }
 .flashes--page .flashes__head .flashes__count { justify-self: start; background: var(--chumbo); color: var(--papel); }
 .flash-how {
   display: grid;
