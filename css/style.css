@@ -1330,7 +1330,7 @@ section { position: relative; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 3vw, 40px);
   max-width: 1020px;
-  margin-top: clamp(56px, 8vw, 90px);
+  margin: clamp(56px, 8vw, 90px) auto 0;   /* centralizado na seção */
 }
 .journey__item { padding: 6px 6px 10px; }
 .journey__item .clip { left: 50%; top: -24px; width: 46px; height: 40px; transform: translateX(-50%) rotate(-3deg); }
@@ -1351,7 +1351,7 @@ section { position: relative; }
 @media (min-width: 768px) {
   .journey__item { padding: 10px 10px 14px; }
 }
-.process__cta { margin-top: clamp(40px, 6vw, 60px); }
+.process__cta { margin-top: clamp(40px, 6vw, 60px); display: flex; justify-content: center; }
 
 
 /* =========================================================================
