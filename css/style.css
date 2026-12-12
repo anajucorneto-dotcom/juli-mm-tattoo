@@ -1051,6 +1051,7 @@ section { position: relative; }
       repeating-linear-gradient(180deg, transparent 0 33px, rgba(78,5,53,.11) 33px 34px);
   }
   .keytag--about { top: -26px; right: -20px; }
+  .notebook__text { padding-right: 56px; }
 }
 
 

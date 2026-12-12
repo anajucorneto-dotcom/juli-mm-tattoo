@@ -151,15 +151,14 @@ window.SITE_CONFIG = {
   ],
 
   /* -----------------------------------------------------------------------
-     SOBRE A JULI (texto em primeira pessoa — rascunho para revisar)
+     SOBRE A JULI (texto escrito pela Juli)
      ----------------------------------------------------------------------- */
   sobre: {
     titulo: 'Oi, eu sou a Juli.',
     paragrafos: [
-      'Desenhar sempre foi o meu jeito de entender as coisas. A tatuagem veio depois, como um jeito de guardar na pele o que a gente tem de mais nosso: uma memória, uma virada, uma piada interna, o bicho que a gente ama.',
-      'Aqui ninguém escolhe tattoo em catálogo. Você chega com uma ideia, um rabisco ou uma lembrança, e a gente cria junto até virar um desenho que só faz sentido em você.',
-      'Recebo cada corpo e cada história com respeito, sem julgamento. Primeira tattoo, medo de agulha, dúvida boba: pode perguntar tudo.',
-      'Meu traço vive entre o delicado e o sombrio: flores finas, luas, caveiras, bichos, anime, terror e rock. Se a sua ideia mora nesse universo (ou em qualquer outro), bora desenhar.'
+      'Sempre amei arte, desde pequena adorava desenhar. Acho que a criatividade transforma o nosso mundo pra melhor. E ter arte no nosso corpo é uma forma de expressão muito legal. Às vezes é uma lembrança, um pet que amamos ou uma estética que gostamos. As opções são infinitas.',
+      'Por isso, a gente começa com uma ideia que o cliente traz e vai transformando isso no resultado final com muito carinho. Assim, você tem algo único pra sempre marcado na pele.',
+      'Aqui o cuidado e respeito vem desde o primeiro contato. Cada um vem com a sua própria história e suas dúvidas. Acolhemos tudo isso direcionando pra algo que funcione na pele!'
     ],
     assinatura: 'Juli'
   },
