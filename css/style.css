@@ -1200,55 +1200,129 @@ section { position: relative; }
 
 
 /* =========================================================================
-   14. PROCESSO (ABAS NUMERADAS)
+   14. PROCESSO (PASTAS DE ARQUIVO)
    ========================================================================= */
 .process { padding: var(--sec-pad) 0; }
-.tabs-list { margin-top: clamp(40px, 6vw, 70px); max-width: 1020px; }
-.tab {
-  --tab-bg: var(--vinho);
-  --tab-fg: var(--papel);
-  position: relative;
-  margin-top: 26px;
-  padding: 26px clamp(20px, 3vw, 36px) 34px;
-  background: var(--tab-bg);
-  color: var(--tab-fg);
-  border-radius: 0 26px 26px 26px;
-  box-shadow: 0 -6px 20px -12px rgba(0,0,0,.35);
+/* Cada passo é uma pasta de arquivo: aba + fundo (tom escuro),
+   uma folha de papel aparecendo e a frente da pasta (tom claro). */
+.tabs-list {
+  --aba-h: 38px;      /* altura da orelha */
+  --fresta: 16px;     /* faixa do fundo que aparece acima da frente */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px 26px;
+  margin-top: clamp(40px, 6vw, 70px);
 }
-.tab:first-child { margin-top: 40px; }
-.tab + .tab { margin-top: 18px; }
-/* orelha da aba */
+@media (min-width: 640px)  { .tabs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .tabs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 30px; } }
+
+.tab {
+  --pasta-frente: var(--ameixa);
+  --pasta-fundo:  #6a2a50;
+  --pasta-texto:  var(--papel);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--aba-h) + var(--fresta));
+  color: var(--pasta-texto);
+  filter: drop-shadow(0 10px 14px rgba(52, 22, 29, .18));
+}
+.tab:nth-child(3n+1) { --pasta-frente: #6b1250;      --pasta-fundo: var(--vinho); }
+.tab:nth-child(3n+2) { --pasta-frente: var(--ceu);   --pasta-fundo: #8fb0cf; --pasta-texto: var(--cacau); }
+.tab:nth-child(3n)   { --pasta-frente: var(--ameixa); --pasta-fundo: #6a2a50; }
+
+/* fundo da pasta */
 .tab::before {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: calc(100% - 1px);
-  width: clamp(96px, 14vw, 132px);
-  height: 34px;
-  background: var(--tab-bg);
-  border-radius: 18px 22px 0 0;
+  z-index: -3;
+  inset: calc(var(--aba-h) - 1px) 0 0 0;
+  background: var(--pasta-fundo);
+  border-radius: 0 20px 22px 22px;
 }
-.tab:nth-child(3n+2) { --tab-bg: var(--ceu);    --tab-fg: var(--cacau); }
-.tab:nth-child(3n)   { --tab-bg: var(--ameixa); --tab-fg: var(--papel); }
+/* orelha com a curva suave, igual à pasta */
+.tab::after {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  left: 0;
+  top: 0;
+  width: clamp(150px, 46%, 200px);
+  height: var(--aba-h);
+  background: var(--pasta-fundo);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 38' preserveAspectRatio='none'%3E%3Cpath d='M0 38V18Q0 0 18 0H116C138 0 142 9 152 20C162 31 170 38 200 38Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 38' preserveAspectRatio='none'%3E%3Cpath d='M0 38V18Q0 0 18 0H116C138 0 142 9 152 20C162 31 170 38 200 38Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+/* número na orelha */
 .tab__num {
   position: absolute;
-  left: clamp(20px, 3vw, 30px);
-  top: -30px;
+  z-index: 1;
+  left: 18px;
+  top: 6px;
   font-family: var(--font-impact);
-  font-size: 2rem;
+  font-size: 1.6rem;
   line-height: 1;
+  color: var(--pasta-texto);
 }
-.tab__body { display: grid; gap: 6px; }
+/* folha de papel aparecendo dentro da pasta */
+.tab__paper {
+  position: absolute;
+  z-index: -2;
+  top: calc(var(--aba-h) + 4px);
+  left: 7%;
+  right: 7%;
+  height: 60%;
+  background: var(--tx-grao) 0 0 / 710px auto, var(--papel);
+  background-blend-mode: soft-light, normal;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.18);
+  transform: rotate(-1.2deg);
+  transition: transform .45s var(--ease-out);
+}
+.tab:nth-child(even) .tab__paper { transform: rotate(1.2deg); }
+/* frente da pasta */
+.tab__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(22px, 2.6vw, 28px) clamp(20px, 2.4vw, 26px) clamp(24px, 3vw, 30px);
+  background: linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,0) 10px), var(--pasta-frente);
+  border-radius: 20px 20px 22px 22px;
+  box-shadow: 0 -2px 5px rgba(0,0,0,.14);
+  transform-origin: 50% 100%;
+  transition: transform .45s var(--ease-out);
+}
+/* grão de papel suave na frente da pasta */
+.tab__body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tx-grao) 0 0 / 710px auto;
+  mix-blend-mode: soft-light;
+  opacity: .55;
+  pointer-events: none;
+}
+.tab__body > * { position: relative; }
+@media (min-width: 640px) { .tab__body { min-height: 170px; } }
 .tab__title {
   font-family: var(--font-body);
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
   font-weight: 700;
   line-height: 1.2;
 }
-.tab__text { font-size: 1rem; opacity: .92; max-width: 52ch; }
-@media (min-width: 768px) {
-  .tab__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 30px; align-items: baseline; }
-  .tab { margin-left: calc(var(--i, 0) * 14px); }
+.tab__text { font-size: 1rem; line-height: 1.55; opacity: .92; }
+
+/* ao passar o mouse, a pasta "abre" um pouco e a folha sobe */
+@media (hover: hover) {
+  .tab:hover .tab__paper { transform: translateY(-14px) rotate(-2deg); }
+  .tab:hover .tab__body  { transform: perspective(900px) rotateX(-9deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab .tab__paper, .tab .tab__body { transition: none; }
 }
 /* do rabisco ao desenho final */
 .process__journey {

@@ -140,6 +140,7 @@
     list.innerHTML = C.processo.map((p, i) => `
       <li class="tab" style="--i:${i}">
         <span class="tab__num" aria-hidden="true">${pad(i + 1, 2)}</span>
+        <span class="tab__paper" aria-hidden="true"></span>
         <div class="tab__body">
           <h3 class="tab__title"><span class="sr-only">Passo ${i + 1}: </span>${esc(p.titulo)}</h3>
           <p class="tab__text">${esc(p.texto)}</p>
