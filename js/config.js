@@ -129,8 +129,12 @@ window.SITE_CONFIG = {
     { arquivo: 'img/portfolio/tattoo-08.jpg', estilo: 'fineline',  alt: 'Tatuagem colorida com a frase "tudo que importa é o agora e nada mais" e uma flor' },
     { arquivo: 'img/portfolio/tattoo-09.jpg', estilo: 'geek',      alt: 'Tatuagem de dado de RPG de 20 lados na perna' },
     { arquivo: 'img/portfolio/tattoo-10.jpg', estilo: 'floral',    alt: 'Tatuagem de flor delicada com botões no peito' },
-    { arquivo: 'img/portfolio/tattoo-11.jpg', estilo: 'flash',     alt: 'Tatuagem de sapinho segurando um cogumelo na perna' },
-    { arquivo: 'img/portfolio/tattoo-12.jpg', estilo: 'blackwork', alt: 'Tatuagem de duas carpas formando um yin-yang no antebraço' }
+    { arquivo: 'img/portfolio/tattoo-11.jpg', estilo: 'flash',     alt: 'Tatuagem de beija-flor com orquídea e folhas no braço' },
+    { arquivo: 'img/portfolio/tattoo-12.jpg', estilo: 'flash',     alt: 'Tatuagem de coração preto com chifres e moldura pontiaguda no punho' },
+    { arquivo: 'img/portfolio/tattoo-13.jpg', estilo: 'flash',     alt: 'Tatuagem em traço fino de copo de drink com gelo, limão e canudo no braço' },
+    { arquivo: 'img/portfolio/tattoo-14.jpg', estilo: 'blackwork', alt: 'Tatuagem de duas carpas formando um yin-yang no antebraço' },
+    { arquivo: 'img/portfolio/tattoo-15.jpg', estilo: 'geek',      alt: 'Tatuagem de cabeça de alien com flores na perna' },
+    { arquivo: 'img/portfolio/tattoo-16.jpg', estilo: 'geek',      alt: 'Tatuagem de Darth Vader com respingos vermelhos no antebraço' }
   ],
 
   /* -----------------------------------------------------------------------

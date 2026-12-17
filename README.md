@@ -33,7 +33,7 @@ Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, 
 | Sobre: foto secundária (presa com o botão) | `img/juli-desenhando.jpg` | 1:1 |
 | Processo: a ideia → a arte → a tattoo | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
 | Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 4:5 |
-| Portfólio: 12 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-12.jpg` | 4:5 |
+| Portfólio: 16 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-16.jpg` | 4:5 |
 | Flashes: 130 desenhos (os 6 primeiros aparecem na página inicial) | `img/flashes/flash-001.webp` … `flash-130.webp` | 1:1 (quadrado, fundo branco) |
 | Logo (opcional) | `img/logo.svg` | — |
 | Compartilhamento (preview no WhatsApp/Instagram) | `img/og-image.jpg` | 1200×630 px |
@@ -91,11 +91,11 @@ Se o estúdio tiver perfil no Google Meu Negócio, configure lá como **"área d
 
 ## 3. Como adicionar uma tattoo no portfólio
 
-1. Salve a foto em `img/portfolio/`, por exemplo `tattoo-13.jpg`.
+1. Salve a foto em `img/portfolio/`, por exemplo `tattoo-17.jpg`.
 2. No `config.js`, dentro de `portfolio: [ ... ]`, copie uma linha e ajuste:
 
 ```js
-{ arquivo: 'img/portfolio/tattoo-13.jpg', estilo: 'floral', alt: 'Tatuagem de rosa em traço fino no tornozelo' },
+{ arquivo: 'img/portfolio/tattoo-17.jpg', estilo: 'floral', alt: 'Tatuagem de rosa em traço fino no tornozelo' },
 ```
 
 - `estilo` precisa ser o `id` de um dos estilos (`fineline`, `floral`, `blackwork`, `dark`, `geek`, `flash`). É assim que o filtro funciona.
