@@ -32,7 +32,7 @@ Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, 
 | Sobre: retrato da Juli | `img/juli-sobre.jpg` | 3:4 |
 | Sobre: foto secundária (presa com o botão) | `img/juli-desenhando.jpg` | 1:1 |
 | Processo: a ideia → a arte → a tattoo | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
-| Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 16:10 |
+| Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 4:5 |
 | Portfólio: 12 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-12.jpg` | 4:5 |
 | Flashes: 130 desenhos (os 6 primeiros aparecem na página inicial) | `img/flashes/flash-001.webp` … `flash-130.webp` | 1:1 (quadrado, fundo branco) |
 | Logo (opcional) | `img/logo.svg` | — |
