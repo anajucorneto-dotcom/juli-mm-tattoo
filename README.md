@@ -89,6 +89,8 @@ O site mostra só a cidade, e o bairro se você preencher `bairro` em `localizac
 
 Se o estúdio tiver perfil no Google Meu Negócio, configure lá como **"área de atendimento"** para o endereço também não aparecer na busca do Google.
 
+> **O site não atualizou?** O navegador guarda o CSS e o JS por alguns minutos. Sempre que mudar `config.js`, `main.js` ou `style.css`, troque o número depois de `?v=` nas linhas do `<link>` e dos `<script>` do `index.html` e do `flashes.html` (por exemplo `?v=20261229b` → `?v=20261230a`). Assim todo mundo vê a versão nova na hora.
+
 ## 3. Como adicionar uma tattoo no portfólio
 
 1. Salve a foto em `img/portfolio/`, por exemplo `tattoo-17.jpg`.
