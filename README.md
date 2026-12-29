@@ -171,3 +171,49 @@ A cada alteração enviada para a branch `main` (inclusive editando pelo site do
 - Navegação por teclado no menu, filtros, lightbox (← → Esc) e FAQ; link "pular para o conteúdo"; foco visível.
 - Imagens abaixo da dobra carregam só quando a pessoa chega nelas (`loading="lazy"`).
 - Dados estruturados de **TattooParlor** (SEO local) gerados a partir do `config.js`.
+
+## 9. Histórico e decisões (para continuar o trabalho depois)
+
+Resumo do que já foi decidido com a Juli, para quem for mexer no site depois
+(inclusive o Claude numa próxima conversa: peça para ele ler esta seção).
+
+**Textos e conteúdo**
+- Horário: "Horário combinado com você pelo WhatsApp" (sem horário fixo).
+- Endereço exato não aparece no site; é mandado pelo WhatsApp.
+- Processo, etapa 03: "Faço um desenho exclusivo pra você".
+- Estilo Dark / Sombrio: "... e tudo que mora no obscuro."
+- Título da página de flashes ("Todos os flashes disponíveis") e botão
+  "Quero esse flash" em preto.
+
+**Portfólio (18 fotos)**
+- Sem título nas fotos: só o estilo aparece embaixo.
+- Toda foto nova recebe o mesmo tratamento: recorte do corpo, enquadramento
+  na tattoo e fundo de tecido preto (4:5, 880×1100). Outras pessoas, roupas
+  e outras tatuagens que confundem são retiradas.
+- No computador a última fileira fica com 2 fotos: a Juli decidiu manter as 18.
+
+**Flashes (126 desenhos)**
+- Os 6 primeiros aparecem na página inicial; a página de flashes mostra
+  24 por vez com o botão "Ver mais".
+- Retirados: "Morcego blackwork" e "Flor-de-lis" (eram repetidos),
+  "Beija-flor" e "Mariposa ornamental" (já tatuados).
+- Renomeados: "Vitral Wandinha", "Turnip Head", "Óculos Harry Potter".
+- Desenhos iguais em várias cores (teia com coração, coração em faixas,
+  vitral gótico, folhas com estrela) ficam todos: são opções de cor.
+- Tocar no desenho amplia o flash na tela.
+
+**Depoimentos**
+- Viram cards no estilo de conversa do WhatsApp, com a fonte do site
+  (não são prints).
+- Aparece só o primeiro nome da cliente, ou "Cliente" quando não se sabe.
+  O nome da tattoo não aparece no card.
+- Nunca mostrar telefone, foto de perfil, sobrenome ou comprovante.
+- Pendente: confirmar com as clientes que elas autorizam, e descobrir o
+  primeiro nome das 2 que aparecem como "Cliente".
+
+**Técnico**
+- Sempre que mudar `config.js`, `main.js` ou `style.css`, troque o `?v=`
+  nas duas páginas (`index.html` e `flashes.html`). Hoje está `?v=20261229g`.
+- `img/og-image.jpg` (1200×630) é a imagem que aparece ao compartilhar o link.
+- O topo se ajusta à altura da tela: o botão "Quero criar minha tattoo"
+  aparece sem rolar em celulares de tela baixa e em tablets.
