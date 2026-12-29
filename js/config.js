@@ -333,7 +333,7 @@ window.SITE_CONFIG = {
      DEPOIMENTOS — conversas reais do WhatsApp, recriadas no estilo do site
      Use SÓ conversas reais, com autorização da cliente.
      - quem:   primeiro nome da cliente (deixe '' se não souber: aparece "Cliente")
-     - tattoo: o que foi tatuado (aparece no topo do card)
+     - tattoo: o que foi tatuado (não aparece no card; é lido por leitores de tela)
      - mensagens: em ordem. de: 'cliente' (esquerda) ou 'juli' (direita)
          texto: a mensagem (use \n para quebrar linha)
          img/alt: foto ou desenho enviado na conversa (opcional)

@@ -518,8 +518,8 @@
         <div class="chat__head">
           <span class="chat__avatar" aria-hidden="true">${filled(d.quem) ? esc(d.quem.charAt(0)) : icon('heart-mail')}</span>
           <span class="chat__who">
-            <strong>${esc(d.tattoo)}</strong>
-            <small>${filled(d.quem) ? esc(d.quem) : 'Cliente'} · via WhatsApp</small>
+            <strong>${filled(d.quem) ? esc(d.quem) : 'Cliente'}</strong>
+            <small>via WhatsApp</small>
           </span>
         </div>
         <ol class="chat__body">
