@@ -134,7 +134,9 @@ window.SITE_CONFIG = {
     { arquivo: 'img/portfolio/tattoo-13.jpg', estilo: 'flash',     alt: 'Tatuagem em traço fino de copo de drink com gelo, limão e canudo no braço' },
     { arquivo: 'img/portfolio/tattoo-14.jpg', estilo: 'blackwork', alt: 'Tatuagem de duas carpas formando um yin-yang no antebraço' },
     { arquivo: 'img/portfolio/tattoo-15.jpg', estilo: 'geek',      alt: 'Tatuagem de cabeça de alien com flores na perna' },
-    { arquivo: 'img/portfolio/tattoo-16.jpg', estilo: 'geek',      alt: 'Tatuagem de Darth Vader com respingos vermelhos no antebraço' }
+    { arquivo: 'img/portfolio/tattoo-16.jpg', estilo: 'geek',      alt: 'Tatuagem de Darth Vader com respingos vermelhos no antebraço' },
+    { arquivo: 'img/portfolio/tattoo-17.jpg', estilo: 'floral',    alt: 'Tatuagem ornamental de flor aberta com arabescos e folhas em preto sólido na perna' },
+    { arquivo: 'img/portfolio/tattoo-18.jpg', estilo: 'fineline',  alt: 'Tatuagem em traço fino de duas orquídeas com botão e ramos no tornozelo' }
   ],
 
   /* -----------------------------------------------------------------------
