@@ -103,7 +103,7 @@ window.SITE_CONFIG = {
     { id: 'fineline',  nome: 'Fineline',             descricao: 'Traço fino e delicado, para detalhes que parecem desenhados a lápis.' },
     { id: 'floral',    nome: 'Floral & Ornamental',  descricao: 'Flores, folhas e arabescos que acompanham o desenho do seu corpo.' },
     { id: 'blackwork', nome: 'Blackwork',            descricao: 'Preto sólido, contraste forte e presença.' },
-    { id: 'dark',      nome: 'Dark / Sombrio',       descricao: 'Luas, caveiras, morcegos, bruxaria e tudo que mora no escuro.' },
+    { id: 'dark',      nome: 'Dark / Sombrio',       descricao: 'Luas, caveiras, morcegos, bruxaria e tudo que mora no obscuro.' },
     { id: 'geek',      nome: 'Geek & Anime',         descricao: 'Anime, mangá, games e cultura japonesa com o meu traço.' },
     { id: 'flash',     nome: 'Flash autoral',        descricao: 'Desenhos meus, prontos, tatuados uma vez só.' }
   ],
@@ -301,7 +301,7 @@ window.SITE_CONFIG = {
   processo: [
     { titulo: 'Você me conta a ideia',            texto: 'Pode ser uma frase, um rabisco, uma foto, uma memória.' },
     { titulo: 'A gente conversa',                 texto: 'Tamanho, local do corpo, estilo e o que essa tattoo significa pra você.' },
-    { titulo: 'Eu desenho exclusivo pra você',    texto: 'Nada de copiar a tattoo de outra pessoa: a referência vira um desenho seu.' },
+    { titulo: 'Faço um desenho exclusivo pra você', texto: 'Nada de copiar a tattoo de outra pessoa: a referência vira um desenho seu.' },
     { titulo: 'Ajustamos juntas',                 texto: 'Até ficar do seu jeito.' },
     { titulo: 'Dia da sessão',                    texto: 'Ambiente seguro, material descartável e tempo pra você se sentir à vontade.' },
     { titulo: 'Pós-tattoo',                       texto: 'Eu acompanho a cicatrização e respondo tudo.' }
