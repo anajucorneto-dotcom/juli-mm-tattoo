@@ -511,15 +511,27 @@
   function initTestimonials() {
     const track = $('#testimonials-track');
     if (!track) return;
-    track.innerHTML = C.depoimentos.map((d) => `
-      <li class="testimonial">
-        <span class="clip clip--big" aria-hidden="true"></span>
-        <span class="testimonial__mark" aria-hidden="true">“</span>
-        <blockquote class="testimonial__text"><p>${esc(d.texto)}</p></blockquote>
-        <p class="testimonial__who">
-          <span class="testimonial__avatar" aria-hidden="true">${icon('moon')}</span>
-          <span>${esc(d.nome)}${filled(d.tattoo) ? `<small>${esc(d.tattoo)}</small>` : ''}</span>
-        </p>
+    const fmt = (t) => esc(t).replace(/\n/g, '<br>');
+    track.innerHTML = C.depoimentos.map((d, k) => `
+      <li class="chat" aria-label="Conversa no WhatsApp: ${esc(d.tattoo)}">
+        <span class="chat__sticker" aria-hidden="true">feedback <span>♥</span></span>
+        <div class="chat__head">
+          <span class="chat__avatar" aria-hidden="true">${esc(d.quem.charAt(0))}</span>
+          <span class="chat__who">
+            <strong>${esc(d.tattoo)}</strong>
+            <small>cliente ${esc(d.quem)} · via WhatsApp</small>
+          </span>
+        </div>
+        <ol class="chat__body">
+          ${d.mensagens.map((m) => `
+          <li class="msg msg--${m.de === 'juli' ? 'juli' : 'cliente'}${m.img ? ' msg--img' : ''}${m.reacao ? ' has-reaction' : ''}">
+            <span class="sr-only">${m.de === 'juli' ? 'Juli' : 'Cliente'}:</span>
+            ${m.img ? `<img src="${esc(m.img)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">` : ''}
+            ${filled(m.texto) ? `<span class="msg__text">${fmt(m.texto)}</span>` : ''}
+            ${m.hora ? `<span class="msg__time" aria-hidden="true">${esc(m.hora)}</span>` : ''}
+            ${m.reacao ? `<span class="msg__reaction" aria-label="reagiu com ${esc(m.reacao)}">${esc(m.reacao)}</span>` : ''}
+          </li>`).join('')}
+        </ol>
       </li>`).join('');
 
     // arrastar com o mouse (no celular o toque já rola nativamente)

@@ -102,6 +102,25 @@ Se o estúdio tiver perfil no Google Meu Negócio, configure lá como **"área d
 - `alt` é a descrição da foto para pessoas com deficiência visual e para o Google. Descreva o que aparece.
 - Embaixo da foto aparece só o nome do estilo. A ordem no site é a ordem da lista.
 
+## Como adicionar um depoimento
+
+Os depoimentos são conversas reais do WhatsApp **recriadas** no site, com a fonte e as cores do site. Não são os prints, então nenhum telefone, comprovante ou foto de perfil aparece. No `config.js`, dentro de `depoimentos: [ ... ]`, copie um bloco e ajuste:
+
+```js
+{
+  quem: 'L.', tattoo: 'Rosa fineline',
+  mensagens: [
+    { de: 'cliente', texto: 'Amei demais!!', hora: '14:02' },
+    { de: 'juli', texto: 'Que bom 🥰', hora: '14:05', reacao: '❤️' }
+  ]
+},
+```
+
+- `de: 'cliente'` fica à esquerda (balão claro) e `de: 'juli'` à direita (balão vinho).
+- Para uma foto ou desenho no balão, salve em `img/depoimentos/` e use `img: 'img/depoimentos/arquivo.jpg', alt: 'descrição'`.
+- Use `\n` para quebrar a linha dentro de uma mensagem.
+- Só coloque conversas com autorização da cliente.
+
 ## 4. Como adicionar (ou tirar) um flash
 
 1. Salve o desenho em `img/flashes/`, por exemplo `flash-131.webp`.

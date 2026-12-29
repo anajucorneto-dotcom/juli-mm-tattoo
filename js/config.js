@@ -330,13 +330,77 @@ window.SITE_CONFIG = {
   ],
 
   /* -----------------------------------------------------------------------
-     DEPOIMENTOS
-     Use SÓ depoimentos reais, com autorização da cliente.
+     DEPOIMENTOS — conversas reais do WhatsApp, recriadas no estilo do site
+     Use SÓ conversas reais, com autorização da cliente.
+     - quem:   como a pessoa aparece (inicial ou primeiro nome)
+     - tattoo: o que foi tatuado (aparece no topo do card)
+     - mensagens: em ordem. de: 'cliente' (esquerda) ou 'juli' (direita)
+         texto: a mensagem (use \n para quebrar linha)
+         img/alt: foto ou desenho enviado na conversa (opcional)
+         hora: horário que aparece no balão
+         reacao: emoji de reação embaixo do balão (opcional)
+     Não coloque telefone, comprovante, sobrenome nem foto de perfil.
      ----------------------------------------------------------------------- */
   depoimentos: [
-    { texto: '[depoimento real de cliente]', nome: '[nome / @]', tattoo: '' },
-    { texto: '[depoimento real de cliente]', nome: '[nome / @]', tattoo: '' },
-    { texto: '[depoimento real de cliente]', nome: '[nome / @]', tattoo: '' }
+    {
+      quem: 'H.', tattoo: 'Gatinho-abelha',
+      mensagens: [
+        { de: 'cliente', texto: 'Vai ser meu Sagú', hora: '17:06' },
+        { de: 'cliente', texto: 'Ele tinha uma manchinha na testa', hora: '17:07' },
+        { de: 'juli', img: 'img/depoimentos/gato-abelha.jpg', alt: 'Desenho de gatinho preto vestido de abelha', hora: '17:07', reacao: '❤️' },
+        { de: 'cliente', texto: 'Perfeito', hora: '17:07' },
+        { de: 'cliente', texto: 'Isso ficou 💗', hora: '17:24' },
+        { de: 'cliente', texto: 'Fofo', hora: '17:24' },
+        { de: 'juli', texto: 'Ebaa 🥰', hora: '17:24' }
+      ]
+    },
+    {
+      quem: 'A.', tattoo: 'Casinha com rosas',
+      mensagens: [
+        { de: 'juli', img: 'img/depoimentos/casinha.jpg', alt: 'Desenho de casinha com duas rosas vermelhas', hora: '16:18' },
+        { de: 'juli', texto: 'Oi Dé', hora: '16:21' },
+        { de: 'juli', texto: 'O que acha?', hora: '16:21' },
+        { de: 'cliente', texto: 'Tá perfeita Ju!!!!!', hora: '17:20' },
+        { de: 'juli', texto: 'Ah fico muito feliiz', hora: '17:43' },
+        { de: 'juli', texto: 'Tá chegando o dia, finalmente', hora: '17:44' }
+      ]
+    },
+    {
+      quem: 'J.', tattoo: 'Depois da sessão',
+      mensagens: [
+        { de: 'cliente', texto: 'Bom dia amiga\nSó pra reforçar que eu amei muito seu trabalho', hora: '09:49' },
+        { de: 'cliente', texto: 'Fico olhando toda hora 💗', hora: '09:49' },
+        { de: 'cliente', img: 'img/depoimentos/sessao.jpg', alt: 'Foto da Juli tatuando o punho da cliente', hora: '09:58' },
+        { de: 'cliente', texto: 'E essa fotinha você tá linda', hora: '09:59' }
+      ]
+    },
+    {
+      quem: 'H.', tattoo: 'Setsuko',
+      mensagens: [
+        { de: 'juli', img: 'img/depoimentos/setsuko.jpg', alt: 'Desenho da Setsuko com flores de cerejeira e um tororo', texto: 'Só dei uma simplificada no tororo pra combinar mais com o outro, tudo bem?', hora: '15:11', reacao: '❤️' },
+        { de: 'cliente', texto: 'Tá perfeita', hora: '15:12' },
+        { de: 'juli', texto: 'Ótimo 😁', hora: '15:12' },
+        { de: 'cliente', texto: 'E eu não vi ngm que tenha feito assim Setsuko. Nenhuma referência', hora: '15:13' },
+        { de: 'cliente', texto: 'Vai ser muito legal ter essa tattoo', hora: '15:13' }
+      ]
+    },
+    {
+      quem: 'C.', tattoo: '“Uma pela outra, sempre”',
+      mensagens: [
+        { de: 'cliente', texto: 'Obrigada 😍\nAdoramos a tattoo', hora: '11:08' },
+        { de: 'juli', texto: 'Que bom que vocês gostaram\nFico muito feliz 🥹', hora: '10:14' },
+        { de: 'cliente', img: 'img/depoimentos/familia.jpg', alt: 'Três antebraços com a mesma tatuagem “uma pela outra, sempre” e Nossa Senhora', texto: 'Boa tarde 🌻 tiramos uma foto 🥰', hora: '14:56' },
+        { de: 'juli', texto: 'Ah que gracinha 🥹', hora: '15:15' }
+      ]
+    },
+    {
+      quem: 'M.', tattoo: 'Tribal no antebraço',
+      mensagens: [
+        { de: 'cliente', texto: 'Q lindoo', hora: '17:11' },
+        { de: 'cliente', texto: 'Eu amei', hora: '17:11' },
+        { de: 'juli', texto: 'Ebaaa', hora: '17:13', reacao: '🖤' }
+      ]
+    }
   ],
 
   /* -----------------------------------------------------------------------
