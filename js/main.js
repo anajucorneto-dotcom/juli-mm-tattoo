@@ -360,7 +360,7 @@
   const visibleWorks = () =>
     $$('.work-item').filter((li) => !li.hidden).map((li) => Number(li.dataset.index));
   const visibleFlashes = () =>
-    $$('.flash-card').map((li) => Number(li.dataset.index));
+    $$('.flash-card:not([hidden])').map((li) => Number(li.dataset.index));
 
   function renderLightbox() {
     const lb = $('#lightbox');
@@ -496,6 +496,39 @@
         </a>
       </li>`;
     }).join('');
+
+    // página de todos os flashes: mostra aos poucos (lista longa cansa no celular)
+    const porVez = C.flashesPorVez || 24;
+    if (limit === Infinity && total > porVez) {
+      const cards = $$('.flash-card', grid);
+      let shown = porVez;
+      cards.forEach((li, i) => { li.hidden = i >= shown; });
+      const wrap = document.createElement('div');
+      wrap.className = 'flashes__more';
+      wrap.innerHTML = `
+        <button class="btn btn--solid" type="button" aria-controls="flashes-grid">
+          <span class="btn__label">Ver mais flashes</span>
+        </button>
+        <p class="flashes__count flashes__shown" aria-live="polite"></p>`;
+      grid.after(wrap);
+      const btn = $('button', wrap);
+      const info = $('.flashes__shown', wrap);
+      const update = () => {
+        info.textContent = `Mostrando ${Math.min(shown, total)} de ${total}`;
+        btn.hidden = shown >= total;
+        $('.btn__label', btn).textContent = `Ver mais ${Math.max(0, Math.min(porVez, total - shown))} flashes`;
+      };
+      btn.addEventListener('click', () => {
+        const first = cards[shown];
+        shown += porVez;
+        cards.forEach((li, i) => { if (i < shown) li.hidden = false; });
+        update();
+        // leva o foco para o primeiro flash novo (teclado / leitor de tela)
+        const zoom = first && $('.flash-card__zoom', first);
+        if (zoom) zoom.focus({ preventScroll: true });
+      });
+      update();
+    }
 
     // toque no desenho (ou na etiqueta por cima dele) amplia o flash na tela
     grid.addEventListener('click', (e) => {
@@ -740,7 +773,8 @@
 
     const onScroll = () => {
       const y = window.scrollY;
-      header.classList.toggle('is-scrolled', y > 30);
+      // sem hero (página de flashes) o fundo da barra fica sempre: o listrado atrapalha a leitura
+      header.classList.toggle('is-scrolled', !hero || y > 30);
       // sem hero (página de flashes): o botão aparece logo após começar a rolar
       if (float) float.classList.toggle('is-visible', y > (hero ? hero.offsetHeight * 0.8 : 160));
     };
@@ -750,8 +784,9 @@
     // link ativo no menu
     // só os links "#secao" desta página (em flashes.html eles apontam para a inicial)
     const links = $$('.nav__link').filter((a) => (a.getAttribute('href') || '').startsWith('#'));
-    const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-    if ('IntersectionObserver' in window) {
+    // observa todas as seções: nas que não estão no menu (ex.: depoimentos), nenhum link fica aceso
+    const sections = $$('main section[id]');
+    if (links.length && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (!en.isIntersecting) return;

@@ -2422,3 +2422,22 @@ fieldset.field { margin: 0; padding: 0; border: 0; }
   .draw-on-scroll path { stroke-dashoffset: 0; }
   .cursor { display: none !important; }
 }
+
+
+/* =========================================================================
+   AJUSTES DA AVALIAÇÃO (dez/2026)
+   ========================================================================= */
+/* página de flashes: cards além dos primeiros ficam escondidos até "Ver mais" */
+.flash-card[hidden], .flashes__more .btn[hidden] { display: none; }
+
+/* áreas de toque de pelo menos 44px (links de texto), sem mudar o layout */
+.link-arrow,
+.contact__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+}
+.footer__top { margin-top: 0; }
+.logo { min-height: 44px; }
+.flashes__back { min-height: 44px; }
