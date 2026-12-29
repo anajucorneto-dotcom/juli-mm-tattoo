@@ -108,7 +108,7 @@ Os depoimentos são conversas reais do WhatsApp **recriadas** no site, com a fon
 
 ```js
 {
-  quem: 'L.', tattoo: 'Rosa fineline',
+  quem: 'Luana', tattoo: 'Rosa fineline',
   mensagens: [
     { de: 'cliente', texto: 'Amei demais!!', hora: '14:02' },
     { de: 'juli', texto: 'Que bom 🥰', hora: '14:05', reacao: '❤️' }
@@ -116,6 +116,7 @@ Os depoimentos são conversas reais do WhatsApp **recriadas** no site, com a fon
 },
 ```
 
+- `quem` é o primeiro nome da cliente. Deixe `''` para aparecer só "Cliente".
 - `de: 'cliente'` fica à esquerda (balão claro) e `de: 'juli'` à direita (balão vinho).
 - Para uma foto ou desenho no balão, salve em `img/depoimentos/` e use `img: 'img/depoimentos/arquivo.jpg', alt: 'descrição'`.
 - Use `\n` para quebrar a linha dentro de uma mensagem.

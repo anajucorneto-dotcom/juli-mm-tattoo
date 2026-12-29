@@ -516,10 +516,10 @@
       <li class="chat" aria-label="Conversa no WhatsApp: ${esc(d.tattoo)}">
         <span class="chat__sticker" aria-hidden="true">feedback <span>♥</span></span>
         <div class="chat__head">
-          <span class="chat__avatar" aria-hidden="true">${esc(d.quem.charAt(0))}</span>
+          <span class="chat__avatar" aria-hidden="true">${filled(d.quem) ? esc(d.quem.charAt(0)) : icon('heart-mail')}</span>
           <span class="chat__who">
             <strong>${esc(d.tattoo)}</strong>
-            <small>cliente ${esc(d.quem)} · via WhatsApp</small>
+            <small>${filled(d.quem) ? esc(d.quem) : 'Cliente'} · via WhatsApp</small>
           </span>
         </div>
         <ol class="chat__body">
