@@ -34,7 +34,7 @@ Todas as imagens já estão "ligadas" no site. Enquanto um arquivo não existe, 
 | Processo: a ideia → a arte → a tattoo | `img/processo-01.jpg` a `processo-03.jpg` | 4:5 |
 | Biossegurança: estúdio/materiais | `img/estudio-01.jpg` | 4:5 |
 | Portfólio: 18 tatuagens | `img/portfolio/tattoo-01.jpg` … `tattoo-18.jpg` | 4:5 |
-| Flashes: 130 desenhos (os 6 primeiros aparecem na página inicial) | `img/flashes/flash-001.webp` … `flash-130.webp` | 1:1 (quadrado, fundo branco) |
+| Flashes: 126 desenhos (os 6 primeiros aparecem na página inicial) | `img/flashes/flash-001.webp` … `flash-130.webp` (alguns números foram retirados: desenhos repetidos ou já tatuados) | 1:1 (quadrado, fundo branco) |
 | Logo (opcional) | `img/logo.svg` | — |
 | Compartilhamento (preview no WhatsApp/Instagram) | `img/og-image.jpg` | 1200×630 px |
 
